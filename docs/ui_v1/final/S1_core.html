@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css"><link rel="stylesheet" href="final.css">
+<style>
+.logo{position:absolute;left:0;right:0;top:104px;text-align:center;z-index:10}
+.logo .l1{font:400 50px/0.9 "Phosphate";color:var(--paper);text-shadow:3px 3px 0 var(--rust),6px 6px 0 var(--teal),6px 6px 0 var(--teal)}
+.logo .l2{display:inline-block;margin-top:14px;padding:6px 12px 5px;font:700 12px "Futura";letter-spacing:.28em}
+.ord{position:absolute;left:14px;right:14px;bottom:122px;z-index:20;display:flex}
+.ord .who{width:110px;background:var(--teal) url(../src/cut/nino_ref_head.png) 50% 4%/150% no-repeat;border-right:var(--line);flex:none}
+.ord .bd{flex:1;padding:12px 12px 10px}
+.ord h3{font:700 23px/1.05 "Futura";margin:3px 0 8px}
+.ord .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:4px;height:28px;padding:2px 8px 0;border:2px solid var(--ink);font:700 18px/1 "DIN Condensed"}
+.chip svg{width:16px;height:16px;margin-top:-3px}
+.ord .loads{display:flex;gap:2px;margin-top:8px;align-items:flex-end}
+.ord .loads i{width:40px;height:32px}
+.ord .loads span{font:700 15px "DIN Condensed";margin-left:6px;opacity:.7}
+.bubble{position:absolute;z-index:22;background:var(--paper);border:var(--line);padding:7px 12px 6px;font:700 17px/1.1 "Futura";box-shadow:3px 3px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-12px;width:16px;height:12px;background:var(--ink);clip-path:polygon(0 0,100% 0,0 100%)}
+/* order board */
+.board{position:absolute;left:14px;right:14px;top:112px;z-index:20}
+.board .hh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.board .hh h2{font:400 40px/1 "Phosphate";color:var(--paper);text-shadow:3px 3px 0 var(--rust)}
+.card{display:flex;margin-bottom:12px;position:relative;height:136px}
+.card .pt{width:96px;border-right:var(--line);background:var(--sky) 50% 6%/150% no-repeat;flex:none;position:relative}
+.card .cg{position:absolute;right:10px;top:10px;width:96px;height:70px}
+.card .bd{flex:1;padding:10px 12px}
+.card h3{font:700 21px/1.05 "Futura";margin:2px 0 8px;max-width:180px}
+.card .chips{display:flex;gap:6px}
+.card .rw{position:absolute;right:10px;bottom:10px;font:700 28px/1 "DIN Condensed";display:flex;gap:4px;align-items:center}
+.card .rw svg{width:22px;height:22px;color:var(--must);--ic2:#26201B;margin-top:-3px}
+.card .new{position:absolute;right:-6px;top:-10px;z-index:3;background:var(--rust);color:var(--paper);border:var(--line);padding:3px 8px 2px;font:700 11px Futura;letter-spacing:.14em;transform:rotate(-4deg)}
+.card.lock{opacity:1}
+.card.lock .bd,.card.lock .pt{filter:grayscale(1) opacity(.55)}
+.card.lock .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font:700 16px Futura;letter-spacing:.06em}
+.card.lock .lk svg{width:22px;height:22px}
+.dif{display:flex;gap:3px;align-items:center}
+.dif svg{width:18px;height:16px}
+/* load */
+.hs{position:absolute;right:16px;top:112px;width:108px;height:108px;border-radius:50%;background:var(--paper);border:12px solid var(--rust);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink),0 5px 0 2px var(--ink);z-index:20;display:grid;place-items:center;text-align:center}
+.hs b{font:700 36px/.9 "DIN Condensed";display:block;padding-top:6px}
+.hs small{font:700 10px Futura;letter-spacing:.14em}
+.hs::before,.hs::after{content:"";position:absolute;left:50%;margin-left:-7px;border:7px solid transparent}
+.hs::before{top:2px;border-top-color:var(--ink)}.hs::after{bottom:2px;border-bottom-color:var(--ink)}
+.slots{flex:1;height:48px;display:flex;align-items:center;gap:3px;padding:0 8px}
+.slots i{flex:1;height:36px;border:2px solid #26201B33;background:center/80% no-repeat}
+.slots i.on{border-color:var(--ink);background-color:var(--sky)}
+.slots i.cur{border-color:var(--rust);border-width:3px;background-color:#C4552B22}
+.slots i.q{border-style:dashed}
+.offer{position:absolute;left:14px;right:14px;bottom:24px;z-index:20}
+.offer .cd{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:14px}
+.offer .ic{width:104px;height:88px;background:var(--sky) center/84% no-repeat;border:var(--line);flex:none}
+.offer h3{font:700 27px/1 "Futura";margin:3px 0 6px}
+.offer .rk{display:flex;align-items:center;gap:6px;font:700 15px Futura}
+.offer .rk i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}
+.offer .bt{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+.plus{position:absolute;z-index:22;font:400 52px "Phosphate";color:var(--must);text-shadow:3px 3px 0 var(--ink);transform:rotate(-8deg)}
+.btn.risk{background:repeating-linear-gradient(135deg,var(--must) 0 10px,#e9bd5c 10px 20px);color:var(--ink)}
+/* hud */
+</style></head><body class="F">
+<!--ICONS-->
+<div class="sheet-h"><h1>Финал · «Плакат Местии» · 1/4 Основной цикл</h1><p>База A (плакат 70-х, четыре краски) + семантика знаков D + пузырьковый уровень C + штамп B. Тёмная обводка 2 dp на всех бумажных плашках, сдвиг печати — только на заголовках и главной кнопке.</p></div>
+<div class="row">
+
+<!-- 1 MENU -->
+<div><div class="ph" style="background-image:url(../plates/P0-flyin.png)"><div class="notch"></div>
+ <div class="scrim" style="background:linear-gradient(#26201B55,#0000 35%,#0000 60%,#26201B66)"></div>
+ <div class="tb"><div class="lvl pp"><span class="b">2</span><div style="width:84px"><div class="lab" style="font-size:10px">бюро</div><div class="pg" style="height:10px;margin-top:3px"><i style="width:62%"></i></div></div></div><div style="flex:1"></div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>340</div><div class="sq pp"><svg class="i"><use href="#i-gear"/></svg></div></div>
+ <div class="logo"><div class="l1">БРУНО<br>И ПИППО</div><div class="l2 ink">НЕ ВЛЕЗАЕТ? ДОВЕЗЁМ СВЕРХУ</div></div>
+ <div class="ord pp hero-r"><div class="who"></div><div class="bd"><div class="lab" style="color:var(--rust)">звонит · заказ 1</div><h3>Нино переезжает</h3>
+  <div class="chips"><span class="chip"><svg class="i" style="color:var(--must);--ic2:#26201B"><use href="#i-coin"/></svg>30–130</span><span class="chip"><svg class="i"><use href="#i-pin"/></svg>640 м</span><span class="chip"><svg class="i" style="color:#B97A34;--ic2:#F3E3B8;--ic3:#E0A93B"><use href="#i-khach"/></svg>1:30</span></div>
+  <div class="loads"><i class="it" style="background-image:url(../src/cut/sideboard.png)"></i><i class="it" style="background-image:url(../src/cut/aquarium.png)"></i><i class="it" style="background-image:url(../src/cut/safe.png)"></i><i class="it" style="background-image:url(../src/cut/cow.png)"></i><span>+ ещё 1</span></div></div></div>
+ <div class="nav"><b><svg class="i"><use href="#i-pin"/></svg>карта</b><b><svg class="i"><use href="#i-wrench"/></svg>гараж<span class="dot"></span></b><b class="main"><svg class="i"><use href="#i-go"/></svg>рейс</b><b><svg class="i"><use href="#i-cart"/></svg>лавка</b><b><svg class="i"><use href="#i-car"/></svg>катать</b></div>
+</div><div class="cap">1 · Двор бюро (главное меню)</div></div>
+
+<!-- 2 ORDERS -->
+<div><div class="ph" style="background-image:url(../plates/P4-village.png)"><div class="notch"></div>
+ <div class="scrim" style="background:#1E4B49cc"></div><div class="scrim hlf"></div>
+ <div class="tb"><div class="sq pp"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></div><div style="flex:1"></div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>415</div></div>
+ <div class="board"><div class="hh"><svg class="i" style="width:34px;height:34px;color:var(--paper)"><use href="#i-phone"/></svg><h2>ЗВОНЯТ</h2></div>
+  <div class="card pp hero-r"><span class="new">НОВЫЙ</span><div class="pt" style="background:#A9BDB7 url(../src/cut/gela.png) 50% 4%/150% no-repeat"></div><div class="bd"><div class="lab" style="color:var(--rust)">гела · кафе</div><h3>Аквариум с сомом</h3><div class="chips"><span class="chip"><svg class="i"><use href="#i-pin"/></svg>420 м</span><span class="chip dif"><svg viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#E0A93B" stroke="#26201B" stroke-width="2"/></svg><svg viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#E2D3B4" stroke="#26201B55" stroke-width="2"/></svg><svg viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#E2D3B4" stroke="#26201B55" stroke-width="2"/></svg></span></div></div><i class="cg it" style="background-image:url(../src/cut/aquarium.png)"></i><div class="rw"><svg class="i"><use href="#i-coin"/></svg>45</div></div>
+  <div class="card pp"><div class="pt" style="background:#E2D3B4 url(../src/cut/eteri.png) 50% 4%/150% no-repeat"></div><div class="bd"><div class="lab" style="color:var(--teal)">этери · свадьба дочери</div><h3>Посуда на 40 гостей</h3><div class="chips"><span class="chip"><svg class="i"><use href="#i-pin"/></svg>560 м</span><span class="chip dif"><svg viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#C4552B" stroke="#26201B" stroke-width="2"/></svg><svg viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#C4552B" stroke="#26201B" stroke-width="2"/></svg><svg viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#E2D3B4" stroke="#26201B55" stroke-width="2"/></svg></span></div></div><i class="cg it" style="background-image:url(../src/cut/dishcrate.png)"></i><div class="rw"><svg class="i"><use href="#i-coin"/></svg>70</div></div>
+  <div class="card pp lock"><div class="pt" style="background-color:#888"></div><div class="bd"><div class="lab">???</div><h3>Рояль на третий этаж</h3></div><i class="cg it" style="background-image:url(../src/cut/piano.png);filter:brightness(0) opacity(.35)"></i><div class="lk" style="justify-content:flex-end;align-items:flex-end;padding:0 10px 10px 0"><span class="ink" style="padding:8px 12px 6px;display:flex;gap:8px;align-items:center"><svg class="i"><use href="#i-lock"/></svg>ПОСЛЕ ЗАКАЗА 5</span></div></div>
+ </div>
+ <div style="position:absolute;left:14px;right:14px;bottom:28px;z-index:20"><div class="btn pri hero" style="height:70px;font-size:21px">Взять · Гела <svg class="i"><use href="#i-go"/></svg></div></div>
+</div><div class="cap">2 · Звонят (выбор заказа)</div></div>
+
+<!-- 3 LOAD -->
+<div><div class="ph" style="background-image:url(../plates/P1-ask.png)"><div class="notch"></div>
+ <div class="tb"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div><div class="slots pp"><i class="on it" style="background-image:url(../src/cut/sideboard.png)"></i><i class="cur it" style="background-image:url(../src/cut/aquarium.png)"></i><i class="q"></i><i class="q"></i><i class="q"></i></div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>30</div></div>
+  <div class="plus" style="left:158px;top:296px">+15</div>
+ <div class="bubble" style="left:52px;top:236px">Влезет!</div>
+ <div class="offer"><div class="cd pp"><div class="ic" style="background-image:url(../src/cut/aquarium.png)"></div><div><div class="lab" style="color:var(--rust)">ещё одну?</div><h3>Аквариум</h3><div class="sb" style="width:190px"><div class="bar"><div class="cur" style="width:34%"></div><div class="fc" style="left:34%;width:14%"></div><div class="th" style="left:60%"></div><div class="th" style="left:82%"></div></div><div class="w"><span style="color:var(--ok)">Сейчас устойчиво</span><span style="opacity:.7">+аквариум: шатко</span></div></div></div></div>
+  <div class="bt"><div class="btn sec"><svg class="i"><use href="#i-plus"/></svg>Ещё <span class="sub">+15</span></div><div class="btn pri hero">Поехали <svg class="i"><use href="#i-go"/></svg></div></div></div>
+</div><div class="cap">3 · Погрузка «Ещё?» — спокойно</div></div>
+
+<!-- 4 LOAD RISK -->
+<div><div class="ph" style="background-image:url(../plates/P3-tower.png)"><div class="notch"></div>
+ <div class="tb"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div><div class="slots pp"><i class="on it" style="background-image:url(../src/cut/sideboard.png)"></i><i class="on it" style="background-image:url(../src/cut/aquarium.png)"></i><i class="on it" style="background-image:url(../src/cut/safe.png)"></i><i class="q"></i><i class="cur it" style="background-image:url(../src/cut/cow.png)"></i></div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>95</div></div>
+  <div class="warn" style="right:30px;bottom:226px;width:40px;height:36px"><svg viewBox="0 0 100 90"><path d="M50 5L95 84H5z" fill="#E0A93B" stroke="#26201B" stroke-width="7" stroke-linejoin="round"/><path d="M46 30h8l-1 30h-6z M44 66h12v10H44z" fill="#26201B"/></svg></div>
+ <div class="bubble" style="left:40px;top:196px">Она лёгкая!</div>
+  <div class="offer"><div class="cd pp"><div class="ic" style="background-image:url(../src/cut/cow.png)"></div><div><div class="lab" style="color:var(--rust)">и корову?</div><h3>Корова</h3><div class="sb" style="width:190px"><div class="bar"><div class="cur" style="width:66%;background:var(--must)"></div><div class="fc r" style="left:66%;width:24%"></div><div class="th" style="left:60%"></div><div class="th" style="left:82%"></div></div><div class="w"><span style="color:#A43620">С коровой опасно</span></div></div></div></div>
+  <div class="bt"><div class="btn risk"><svg class="i"><use href="#i-plus"/></svg>Рискнуть <span class="sub">+20</span></div><div class="btn pri hero">Поехали <svg class="i"><use href="#i-go"/></svg></div></div></div>
+</div><div class="cap">4 · Погрузка — рискованно</div></div>
+
+<!-- 5 HUD -->
+<div><div class="ph" style="background-image:url(../plates/P5-forest.png)"><div class="notch"></div>
+ <div class="tb"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="rt pp"><div class="t lab" style="font-size:10px">к нино</div><div class="m">288 м</div><div class="ln"></div><div class="dn" style="width:47%"></div><svg class="tk i" style="left:35%"><use href="#i-tower"/></svg><svg class="tk i" style="left:63%"><use href="#i-tower"/></svg><svg class="tk i" style="left:96%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:50%"></div></div>
+  <div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+ <div class="bl"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:58%"></div></div></div>
+ <div class="kh pp"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">горячий</div><b>0:41</b></div></div>
+ <div class="pp2"><div class="f"></div><div><div class="s">На крыше</div><div class="a">тап · в салон</div></div><div class="g"><svg class="i"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div></div>
+ <div class="ctl l"><b class="ar"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b class="ar"><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ctl r"><b class="bk"><svg class="i"><use href="#i-brake"/></svg></b><b class="gs"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">5 · HUD рейса — норма</div></div>
+
+</div></body></html>

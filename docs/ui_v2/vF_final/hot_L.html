@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Местиа · Горячий заказ</title>
+  <link rel="stylesheet" href="hud.css">
+  <script defer src="hud.js"></script>
+</head>
+<body class="food-live" data-scene="hot" data-fall="right" data-pip="roof">
+  <main class="scene" aria-label="Рейс по Местии">
+    <div class="edge" aria-hidden="true"></div>
+    <header class="nav">
+      <div class="route" aria-label="Маршрут. Следующая веха: Арка, 609 метров">
+        <i class="bead done" style="--mark:0%"></i>
+        <i class="bead done" style="--mark:21%"></i>
+        <i class="bead done" style="--mark:42%"></i>
+        <i class="bead next" style="--mark:67%"></i>
+        <i class="bead" style="--mark:84%"></i>
+        <i class="bead" style="--mark:100%"></i>
+        <svg class="runner" viewBox="0 0 48 28" aria-hidden="true">
+          <path d="M3 15v7h43v-7l-4-4h-8l-5-7H15L9 12z" fill="#fff1d2" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M14 12l4-5h10l4 5z" fill="#49736a"/>
+          <circle cx="12" cy="22" r="4" fill="currentColor"/><circle cx="36" cy="22" r="4" fill="currentColor"/>
+        </svg>
+        <div class="destination paper">Арка <strong>609 м</strong></div>
+      </div>
+      <button class="pause paper" type="button" aria-label="Пауза" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-symbol" fill="currentColor" d="M4 3h6v18H4zM14 3h6v18h-6z"/><path class="resume-symbol" fill="currentColor" d="M6 3l15 9-15 9z"/></svg>
+      </button>
+    </header>
+    <div class="notice">
+      <strong class="stamp paper">ПОЙМАЛ!</strong>
+      <div class="reward paper"><i class="coin" aria-hidden="true"></i> +12 · 87</div>
+      <div class="food paper">Хачапури <strong>0:29</strong></div>
+    </div>
+    <button class="pip paper" type="button" aria-pressed="false" aria-label="Пиппо на крыше. В салон">
+      <span class="medallion" aria-hidden="true">
+        <span class="pose roof"><img src="../../ui_v1/src/cut/pippo_ref_head.png" alt=""></span>
+        <span class="pose cabin"><img src="../../ui_v1/src/cut/pippo_ref_head.png" alt=""></span>
+        <span class="pose catch"><img src="../../ui_v1/src/cut/pippo_ref.png" alt=""></span>
+        <span class="pose run"><img src="../../ui_v1/src/cut/pippo_ref.png" alt=""></span>
+      </span>
+      <span class="pip-label" aria-hidden="true"><span class="roof-label">Крыша</span><span class="cabin-label">Салон</span><span class="catch-label">Ловит</span><span class="run-label">Бежит</span></span>
+      <kbd>Q</kbd>
+    </button>
+    <button class="control wheel" type="button" aria-label="Руль" data-key="KeyA">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M17 49h32l15 3 39-3v12H76L64 82v20H52V82L42 61H17z" fill="#bdad93" stroke="#181714" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#151513" stroke-width="15"/>
+        <circle cx="60" cy="60" r="51" fill="none" stroke="#a2947e" stroke-width="2"/>
+        <circle cx="60" cy="60" r="14" fill="#282521" stroke="#ead5af" stroke-width="2"/>
+        <circle cx="60" cy="60" r="4" fill="#ead5af"/>
+      </svg>
+    </button>
+    <div class="pedals">
+      <button class="control pedal brake" type="button" aria-label="Тормоз" data-key="KeyS"><span class="pad"></span></button>
+      <button class="control pedal gas" type="button" aria-label="Газ" data-key="KeyW"><span class="pad"><span class="fill"></span></span></button>
+    </div>
+  </main>
+</body>
+</html>

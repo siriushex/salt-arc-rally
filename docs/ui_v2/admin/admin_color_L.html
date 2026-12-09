@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Местиа · Панель разработчика</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="schema.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body class="landscape" data-tab="color">
+  <main class="scene">
+    <div class="game" role="img" aria-label="Рейс по Местии, поле"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <button class="open" type="button" aria-controls="panel" aria-expanded="true" hidden>DEV</button>
+    <aside class="panel" id="panel" aria-labelledby="panel-title">
+      <header class="panel-head">
+        <h1 id="panel-title">Панель разработчика</h1>
+        <button class="close" type="button" aria-label="Закрыть панель"><span class="shortcut">F1</span><span class="cross" aria-hidden="true">×</span></button>
+      </header>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg>
+        <input type="search" aria-label="Поиск по параметрам" placeholder="Поиск по параметрам">
+      </label>
+      <nav class="tabs" aria-label="Разделы параметров"></nav>
+      <section class="settings" aria-label="Параметры"></section>
+      <footer class="footer">
+        <div class="profiles">
+          <label for="profile">Профиль</label>
+          <select id="profile" aria-label="Выбрать профиль"><option>A</option><option>B</option><option>C</option></select>
+          <button type="button" id="save">Сохранить</button>
+          <button type="button" id="load">Загрузить</button>
+          <button type="button" id="compare" aria-pressed="false">Сравнить</button>
+        </div>
+        <button class="copy" type="button" id="copy">Скопировать как JSON</button>
+        <p class="status" role="status"></p>
+        <textarea class="json-output" readonly aria-label="JSON настроек" hidden></textarea>
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>По запросу · Езда</title>
+  <link rel="stylesheet" href="../hud.css">
+  <style>
+.route { left:24px; bottom:48px; width:226px; height:76px; padding:8px 12px; }
+.route strong { display:block; margin-top:5px; }
+.notice { left:24px; bottom:48px; min-height:76px; }
+.portrait .route { left:32px; bottom:232px; }
+.cue { top:103px; left:24px; }
+.route.cue { top:auto; right:auto; translate:none; }.alert .route { visibility:hidden; }
+.alert.play .route { animation: restore 1ms step-end 2.6s forwards; }
+@keyframes restore { to { visibility:visible; } }
+.play .notice { --travel:8px; animation-name: panel-in-out; }
+@keyframes panel-in-out { 0% { opacity:0; transform:translateY(var(--travel)); visibility:visible; } 7%,94% { opacity:1; transform:translateY(0); visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .play .notice { --travel:0px; } }
+</style>
+</head>
+<body class="landscape play">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="local-i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></symbol></defs></svg>
+  <main class="scene" aria-label="Макет HUD «По запросу»">
+    <img class="frame" src="../in/clean/L3-tower.png" alt="">
+    <button type="button" class="pause plate" aria-label="Пауза"><svg class="icon" aria-hidden="true"><use href="#local-i-pause"/></svg></button><section class="route cue" aria-label="Маршрут"><small>Мимо башни</small><strong>Кино · 609 м</strong></section>
+  </main>
+</body>
+</html>

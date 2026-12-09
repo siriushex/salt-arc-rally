@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>По запросу · Крен и подхват</title>
+  <link rel="stylesheet" href="../hud.css">
+  <style>
+.route { left:24px; bottom:48px; width:226px; height:76px; padding:8px 12px; }
+.route strong { display:block; margin-top:5px; }
+.notice { left:24px; bottom:48px; min-height:76px; }
+.portrait .route { left:32px; bottom:232px; }
+.cue { top:103px; left:24px; }
+.route.cue { top:auto; right:auto; translate:none; }.alert .route { visibility:hidden; }
+.alert.play .route { animation: restore 1ms step-end 2.6s forwards; }
+@keyframes restore { to { visibility:visible; } }
+.play .notice { --travel:8px; animation-name: panel-in-out; }
+@keyframes panel-in-out { 0% { opacity:0; transform:translateY(var(--travel)); visibility:visible; } 7%,94% { opacity:1; transform:translateY(0); visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .play .notice { --travel:0px; } }
+</style>
+</head>
+<body class="landscape play alert">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="local-i-glove" viewBox="0 0 24 24"><path d="M7.2 21.4V13L4.1 10.2c-.9-.9.2-2.5 1.4-1.7l1.9 1.3V4.6c0-1.3 2-1.3 2 0V9h.3V3.4c0-1.3 2.1-1.3 2.1 0V9h.3V4c0-1.3 2-1.3 2 0v5h.3V6c0-1.3 2-1.2 2 0v8.6c0 3-1.3 4.6-2.6 5.2v1.6z" fill="currentColor"/><path d="M7 17.6h9.6" stroke="var(--ic2,#0004)" stroke-width="1.6"/></symbol><symbol id="local-i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></symbol></defs></svg>
+  <main class="scene" aria-label="Макет HUD «По запросу»">
+    <img class="frame" src="../in/clean/L3-tower.png" alt="">
+    <button type="button" class="pause plate" aria-label="Пауза"><svg class="icon" aria-hidden="true"><use href="#local-i-pause"/></svg></button><section class="notice" aria-label="Предупреждение о крене и подхват"><div class="warning"><span class="sweep" aria-hidden="true"><i></i><i></i><i></i></span><span>Крен вправо · сбрось газ</span></div><div class="caught"><svg class="icon" aria-hidden="true"><use href="#local-i-glove"/></svg> <span>Пиппо поймал</span></div></section>
+  </main>
+</body>
+</html>

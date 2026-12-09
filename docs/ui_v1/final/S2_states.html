@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css"><link rel="stylesheet" href="final.css">
+<style>
+.pop{position:absolute;z-index:23;font:400 46px/1 "Phosphate";color:var(--paper);text-shadow:3px 3px 0 var(--rust),5px 5px 0 var(--ink);transform:rotate(-6deg)}
+.bubble{position:absolute;z-index:22;background:var(--paper);border:var(--line);padding:7px 12px 6px;font:700 17px/1.1 "Futura";box-shadow:3px 3px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-12px;width:16px;height:12px;background:var(--ink);clip-path:polygon(0 0,100% 0,0 100%)}
+.shake{transform:rotate(-2deg) translateX(-3px)}
+.warnlab{position:absolute;z-index:21;left:50%;top:136px;margin-left:-62px;width:124px;display:flex;align-items:center;gap:6px;justify-content:center;background:var(--paper);border:var(--line);padding:4px 8px 2px;font:700 15px Futura;letter-spacing:.12em;color:#A43620}
+.warnlab svg{width:26px;height:24px}
+/* off-screen pointer for fallen item */
+.ptr{position:absolute;z-index:21;display:flex;align-items:center;gap:6px}
+.ptr .a{width:0;height:0;border:16px solid transparent;border-right:22px solid var(--rust);margin-right:-4px}
+.ptr .b{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px}
+.ptr .b i{width:46px;height:38px;background:var(--sky) center/86% no-repeat;border:2px solid var(--ink)}
+.ptr .b b{font:700 22px/1 "DIN Condensed";color:#A43620;padding-top:3px}
+.ring{position:absolute;z-index:22;width:132px;height:132px}
+.ring svg{width:100%;height:100%}
+.tipbar{position:absolute;left:14px;right:14px;bottom:240px;z-index:21;padding:10px 12px;display:flex;align-items:center;gap:10px;font:700 16px/1.2 Futura}
+.tipbar svg{width:28px;height:28px;flex:none}
+/* pause */
+.modal{position:absolute;left:24px;right:24px;top:120px;z-index:25;padding:20px 18px}
+.modal h2{font:400 40px/1 "Phosphate";text-align:center;margin-bottom:14px}
+.modal .btn{margin-bottom:12px}
+.set{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.set b{height:76px;border:var(--line);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 11px Futura;letter-spacing:.1em;text-transform:uppercase}
+.set b svg{width:26px;height:26px}
+.set b.off{background:var(--paper2);color:#26201B77}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-top:2px dotted #26201B44;font:700 16px Futura}
+.sw{width:56px;height:30px;border:var(--line);border-radius:15px;background:var(--ok);position:relative}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.sw.o{background:var(--paper2)}.sw.o::after{right:auto;left:3px}
+/* landscape */
+.lph{width:910px;height:420px;border-radius:30px;overflow:hidden;position:relative;background:#000 center/cover no-repeat;box-shadow:0 0 0 7px #2a2622,0 18px 40px #0008}
+</style></head><body class="F">
+<!--ICONS-->
+<div class="sheet-h"><h1>Финал · 2/4 Состояния HUD и пауза</h1><p>Один каркас, меняется только сигнал: уровень → треугольник «Крен» (с гистерезисом), плашка Пиппо → «В салоне», указатель на упавшую вещь → кольцо подбора. Середина кадра всегда свободна.</p></div>
+<div class="row">
+
+<!-- 6 DANGER + CATCH -->
+<div><div class="ph" style="background-image:url(../plates/P6-ford.png)"><div class="notch"></div>
+ <div class="tb"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="rt pp"><div class="t lab" style="font-size:10px">к нино</div><div class="m">252 м</div><div class="ln"></div><div class="dn" style="width:60%"></div><svg class="tk i" style="left:35%"><use href="#i-tower"/></svg><svg class="tk i" style="left:63%"><use href="#i-tower"/></svg><svg class="tk i" style="left:96%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:61%"></div></div>
+  <div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+ <div class="bl"><div class="tube" style="border-color:#A43620"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:86%;background:#A43620"></div></div></div>
+ <div class="warnlab"><svg viewBox="0 0 100 90"><path d="M50 5L95 84H5z" fill="#E0A93B" stroke="#26201B" stroke-width="8" stroke-linejoin="round"/><path d="M46 30h8l-1 30h-6z M44 66h12v10H44z" fill="#26201B"/></svg>КРЕН</div>
+ <div class="kh pp"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">горячий</div><b>0:22</b></div></div>
+ <div class="pop" style="left:20px;bottom:196px;top:auto;font-size:38px">ПОЙМАЛ!</div>
+ <div class="pp2 shake"><div class="f"></div><div><div class="s">Держит!</div><div class="a">тап · в салон</div></div><div class="g"><svg class="i used"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div></div>
+ <div class="ctl l"><b class="ar"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b class="ar press" style="transform:translateY(4px);box-shadow:0 1px 0 var(--ink);background:var(--paper2)"><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ctl r"><b class="bk"><svg class="i"><use href="#i-brake"/></svg></b><b class="gs" style="transform:translateY(4px);box-shadow:0 1px 0 var(--ink)"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">6 · Опасный крен + поимка</div></div>
+
+<!-- 7 PIPPO INSIDE -->
+<div><div class="ph" style="background-image:url(../plates/P7-field.png)"><div class="notch"></div>
+ <div class="tb"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="rt pp"><div class="t lab" style="font-size:10px">к нино</div><div class="m">140 м</div><div class="ln"></div><div class="dn" style="width:78%"></div><svg class="tk i" style="left:35%"><use href="#i-tower"/></svg><svg class="tk i" style="left:63%"><use href="#i-tower"/></svg><svg class="tk i" style="left:96%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:79%"></div></div>
+  <div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+ <div class="bl"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:38%"></div></div></div>
+ <div class="kh pp cold"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">остыл</div><b>—</b></div></div>
+ <div class="tipbar ink"><svg class="i" style="color:var(--must)"><use href="#i-glove"/></svg>Пиппо в салоне: башню никто не держит</div>
+ <div class="pp2 in"><div class="f"></div><div><div class="s">В салоне</div><div class="a">тап · на крышу</div></div><div class="g"><svg class="i used"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div></div>
+ <div class="ctl l"><b class="ar"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b class="ar"><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ctl r"><b class="bk"><svg class="i"><use href="#i-brake"/></svg></b><b class="gs"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">7 · Пиппо в салоне, хачапури остыл</div></div>
+
+<!-- 8 PICKUP -->
+<div><div class="ph" style="background-image:url(../plates/P4-village.png)"><div class="notch"></div>
+ <div class="tb"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="rt pp"><div class="t lab" style="font-size:10px">к нино</div><div class="m">520 м</div><div class="ln"></div><div class="dn" style="width:19%"></div><svg class="tk i" style="left:35%"><use href="#i-tower"/></svg><svg class="tk i" style="left:63%"><use href="#i-tower"/></svg><svg class="tk i" style="left:96%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:20%"></div></div>
+  <div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>60</div></div>
+ <div class="bl"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:50%"></div></div></div>
+ <div class="kh pp"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">горячий</div><b>0:58</b></div></div>
+ <div class="ptr" style="left:14px;top:520px"><div class="a"></div><div class="b pp"><i style="background-image:url(../src/cut/aquarium.png)"></i><b>−15</b></div></div>
+ <div class="mini"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="#EDE1C8" stroke="#26201B" stroke-width="3"/><circle cx="66" cy="66" r="46" fill="none" stroke="#26201B22" stroke-width="14"/><circle cx="66" cy="66" r="46" fill="none" stroke="#C4552B" stroke-width="14" stroke-dasharray="289" stroke-dashoffset="116" transform="rotate(-90 66 66)"/><text x="66" y="78" text-anchor="middle" font-family="DIN Condensed" font-weight="700" font-size="44" fill="#26201B">60</text></svg><b>Пиппо<br>грузит</b></div>
+ <div class="tipbar pp" style="bottom:200px"><svg class="i" style="color:#A43620"><use href="#i-brake"/></svg>Стой — Пиппо закинет обратно</div>
+ <div class="pp2"><div class="f"></div><div><div class="s">Бегает</div><div class="a">ждём</div></div><div class="g"><svg class="i"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div></div>
+ <div class="ctl l"><b class="ar"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b class="ar"><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ctl r"><b class="bk" style="transform:translateY(4px);box-shadow:0 1px 0 var(--ink)"><svg class="i"><use href="#i-brake"/></svg></b><b class="gs"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">8 · Упала вещь → подбор</div></div>
+
+<!-- 9 PAUSE -->
+<div><div class="ph" style="background-image:url(../plates/P5-forest.png)"><div class="notch"></div>
+ <div class="scrim" style="background:#1E4B49d0"></div><div class="scrim hlf"></div>
+ <div class="modal pp hero"><h2>ПЕРЕКУР</h2>
+  <div class="btn pri" style="height:68px">Продолжить <svg class="i"><use href="#i-go"/></svg></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn sec" style="font-size:15px">Заново</div><div class="btn sec" style="font-size:15px">В бюро</div></div>
+  <div class="tog" style="margin-top:12px"><span>Звук</span><span class="sw"></span></div>
+  <div class="tog"><span>Музыка</span><span class="sw"></span></div>
+  <div class="tog"><span>Вибрация</span><span class="sw o"></span></div>
+  <div class="tog"><span>Руль</span><span style="display:flex;gap:6px"><b class="ink" style="padding:4px 10px 3px;font:700 13px Futura">КНОПКИ</b><b style="padding:4px 10px 3px;font:700 13px Futura;border:2px solid var(--ink)">НАКЛОН</b></span></div>
+  <div class="tog"><span>Камера</span><span style="font:700 18px 'DIN Condensed'">УМНАЯ ▸</span></div>
+ </div>
+</div><div class="cap">9 · Пауза «Перекур» + настройки</div></div>
+
+</div>
+<div class="row" style="margin-top:46px;align-items:flex-start">
+<div><div class="lph" style="background-image:url(../plates/L5-forest.png)">
+ <div class="tb" style="top:16px;left:22px;right:22px"><div class="sq pp"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="rt pp" style="flex:none;width:340px;margin:0 auto"><div class="t lab" style="font-size:10px">к нино</div><div class="m">352 м</div><div class="ln"></div><div class="dn" style="width:46%"></div><svg class="tk i" style="left:35%"><use href="#i-tower"/></svg><svg class="tk i" style="left:63%"><use href="#i-tower"/></svg><svg class="tk i" style="left:96%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:48%"></div></div>
+  <div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+ <div class="bl" style="top:74px"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:56%"></div></div></div>
+ <div class="kh pp" style="top:72px;right:22px"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">горячий</div><b>0:41</b></div></div>
+ <div class="pp2" style="left:22px;bottom:22px"><div class="f"></div><div><div class="s">На крыше</div><div class="a">Q · в салон</div></div><div class="g"><svg class="i"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div></div>
+ <div class="ink" style="position:absolute;right:22px;bottom:22px;padding:8px 12px 6px;font:700 13px Futura;letter-spacing:.08em;z-index:20">WASD · ПРОБЕЛ тормоз</div>
+</div><div class="cap">10 · Веб / планшет (ландшафт, клавиатура)</div></div>
+<div style="width:520px;font:16px/1.5 'Gill Sans';color:#cfc6b4;padding-top:10px">
+<b style="color:#fff;font:700 18px Futura">Правила сигналов</b><br>
+• Крен: уровень показывает всегда; треугольник «КРЕН» появляется при входе в красную зону на 0,25 с и уходит, только когда пузырёк вернулся за внутреннюю метку (гистерезис), — без мигания у границы.<br>
+• Поимка: штамп «ПОЙМАЛ!» 0,6 с у плашки Пиппо (заменяет реплику), перчатка в плашке гаснет с отскоком, короткий щелчок и вибрация 20 мс (выключается).<br>
+• Пиппо в салоне: плашка становится бирюзовой, перчатки серые, один раз — подсказка внизу.<br>
+• Хачапури: 3 состояния — горячий (пар), остывает (≤15 с, цифры рыжие), остыл (серый, «—»).<br>
+• Упавшая вещь вне кадра: стрелка у края с иконкой и потерей денег; на месте — кольцо подбора.</div>
+</div>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Вехи · Крен и подхват</title>
+  <link rel="stylesheet" href="../hud.css">
+  <style>
+.route { top:124px; right:24px; width:170px; height:192px; padding:10px 12px; }
+.route ol { list-style:none; margin:0 0 9px; padding:0; border-left:3px solid var(--ink); }
+.route li { display:flex; align-items:center; gap:5px; height:37px; padding-left:6px; font-size:17px; }
+.route li .icon { width:22px; height:22px; }
+.route .next { background:var(--teal); color:var(--paper); }
+.route .passed { color:#625748; }
+.notice { top:124px; right:24px; width:246px; min-height:112px; }
+.notice > div { align-items:flex-start; flex-direction:column; justify-content:center; gap:6px; }
+.cue { top:24px; right:24px; }
+.portrait .route { top:104px; }
+.alert .route { visibility:hidden; }
+.alert.play .route { animation: restore 1ms step-end 2.6s forwards; }
+@keyframes restore { to { visibility:visible; } }
+.play .notice { --travel:8px; animation-name: panel-in-out; }
+@keyframes panel-in-out { 0% { opacity:0; transform:translateY(var(--travel)); visibility:visible; } 7%,94% { opacity:1; transform:translateY(0); visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .play .notice { --travel:0px; } }
+</style>
+</head>
+<body class="landscape play alert">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="local-i-glove" viewBox="0 0 24 24"><path d="M7.2 21.4V13L4.1 10.2c-.9-.9.2-2.5 1.4-1.7l1.9 1.3V4.6c0-1.3 2-1.3 2 0V9h.3V3.4c0-1.3 2.1-1.3 2.1 0V9h.3V4c0-1.3 2-1.3 2 0v5h.3V6c0-1.3 2-1.2 2 0v8.6c0 3-1.3 4.6-2.6 5.2v1.6z" fill="currentColor"/><path d="M7 17.6h9.6" stroke="var(--ic2,#0004)" stroke-width="1.6"/></symbol><symbol id="local-i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></symbol><symbol id="local-i-tower" viewBox="0 0 24 24"><path d="M8.2 22.4l1.1-15.6L8 6.1V3.6l4-2.2 4 2.2v2.5l-1.3.7 1.1 15.6z" fill="currentColor"/><rect x="11" y="5.2" width="2" height="2.6" fill="var(--ic2,#0005)"/></symbol><symbol id="local-i-pin" viewBox="0 0 24 24"><path d="M12 22.6S4.4 14.8 4.4 9.6a7.6 7.6 0 0 1 15.2 0c0 5.2-7.6 13-7.6 13z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.8" fill="var(--ic2,#fff)"/></symbol><symbol id="local-i-check" viewBox="0 0 24 24"><path d="M2.6 12.6l3.2-3.2 4.2 4.2 8.2-8.2 3.2 3.2L10 20z" fill="currentColor"/></symbol></defs></svg>
+  <main class="scene" aria-label="Макет HUD «Вехи»">
+    <img class="frame" src="../in/clean/L3-tower.png" alt="">
+    <button type="button" class="pause plate" aria-label="Пауза"><svg class="icon" aria-hidden="true"><use href="#local-i-pause"/></svg></button><section class="route plate" aria-label="Маршрут"><ol aria-label="Ориентиры маршрута"><li class="passed"><svg class="icon" aria-hidden="true"><use href="#local-i-check"/></svg> Старт</li><li class="next"><svg class="icon" aria-hidden="true"><use href="#local-i-tower"/></svg> Башня</li><li><svg class="icon" aria-hidden="true"><use href="#local-i-pin"/></svg> Кино</li></ol><strong>609 м</strong></section><section class="notice" aria-label="Предупреждение о крене и подхват"><div class="warning"><span class="sweep" aria-hidden="true"><i></i><i></i><i></i></span><span>Крен вправо · сбрось газ</span></div><div class="caught"><svg class="icon" aria-hidden="true"><use href="#local-i-glove"/></svg> <span>Пиппо поймал</span></div></section>
+  </main>
+</body>
+</html>

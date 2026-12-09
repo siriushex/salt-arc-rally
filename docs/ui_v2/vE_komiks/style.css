@@ -1,0 +1,54 @@
+.e { --reward-x:1015px; --reward-y:451px }
+.p.e { --reward-x:560px; --reward-y:1030px }
+.e .pip { position:absolute; left:calc(var(--pip-x) - 171px); top:calc(var(--pip-y) - 65px); padding:4px 10px 4px 4px }
+.e .pip .portrait { width:44px; height:44px; border:2px solid var(--ink) }
+.p.e .pip { left:calc(var(--pip-x) - 176px); top:calc(var(--pip-y) - 52px) }
+.p.e .pip .portrait { width:56px; height:56px }
+.bubble { border:3px solid var(--ink); background:var(--paper); color:var(--ink);
+  box-shadow:4px 4px var(--ink); border-radius:45% 45% 43% 46% / 38% 38% 38% 41%;
+  font-family:Georgia,serif; font-style:italic; font-weight:900; }
+.bubble::after { content:""; position:absolute; width:16px; height:15px; right:12%; bottom:-10px;
+  background:var(--paper); border:solid var(--ink); border-width:0 3px 3px 0; transform:skewX(26deg) rotate(25deg) }
+.balance { position:absolute; left:calc(var(--car-x) + 108px); top:calc(var(--car-y) - 13px);
+  width:102px; height:43px; overflow:visible }
+.balance .stroke { transform-origin:44px 25px }
+.p.e .balance { left:calc(var(--car-x) + 106px); width:127px; height:54px }
+.exclaim { left:calc(var(--car-x) + 136px); top:calc(var(--car-y) - 80px); padding:11px 18px; font-size:1.47em }
+.p.e .exclaim { left:calc(var(--car-x) + 85px) }
+.e .stamp { background:var(--gold); color:var(--ink); font-family:Georgia,serif; font-style:italic; }
+.e .reward { transform-origin:bottom left; padding:8px 13px }
+.postcard { right:33px; top:32px; padding:8px 15px; border:4px double var(--teal);
+  background:var(--paper); box-shadow:4px 4px var(--ink); transform:rotate(4deg); font-family:Georgia,serif }
+.postcard strong { display:block; font-size:1.35em }
+.halftone { fill:url(#dots); opacity:0 }
+.play.e .balance .stroke { animation:ink-tilt 3.5s var(--ease) both }
+.play.e .halftone { animation:ink-spread 3.5s linear both }
+.play.e .exclaim { animation:pop .77s var(--snap) .65s both }
+.play.e .stamp { animation:pop .95s var(--snap) 1.48s both }
+.play.e .reward { animation:pop 2s var(--snap) 1.5s both }
+.play.e .pip { animation:talk 3.5s var(--snap) both }
+.demo-route .postcard { animation:postcard 3.2s var(--ease) both }
+@keyframes ink-tilt {
+  0%,8%,70%,100% { transform:none }
+  22% { transform:rotate(-16deg) }
+  34% { transform:rotate(29deg) scaleX(1.12) }
+  43%,47% { transform:rotate(48deg) scaleX(1.22); color:var(--rust) }
+}
+@keyframes ink-spread { 0%,23%,64%,100% { opacity:0 } 41%,49% { opacity:1 } }
+@keyframes pop {
+  0% { opacity:0; visibility:visible; transform:scale(.3,.55) }
+  18% { opacity:1; transform:scale(1.1,.86) rotate(-5deg) }
+  29%,83% { opacity:1; visibility:visible; transform:scale(1) rotate(-3deg) }
+  100% { opacity:0; visibility:hidden; transform:scale(.82,1.08) rotate(-3deg) }
+}
+@keyframes postcard {
+  0% { visibility:visible; opacity:0; transform:translateX(110%) rotate(9deg) }
+  12%,88% { visibility:visible; opacity:1; transform:rotate(4deg) }
+  100% { visibility:hidden; opacity:0; transform:translateX(110%) rotate(9deg) }
+}
+@keyframes talk { 0%,32%,64%,100% { transform:none } 47% { transform:scale(1.15,.84) rotate(-4deg) } }
+@media (prefers-reduced-motion:reduce) {
+  .play.e :is(.exclaim,.stamp,.reward),.demo-route .postcard { animation-name:hold }
+  .play.e .pip { animation:none }
+}
+.play.e .pip[aria-pressed=true] { animation:none }

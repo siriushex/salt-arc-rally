@@ -1,0 +1,40 @@
+.plumb { position:absolute; left:var(--car-x); top:calc(var(--car-y) - 70px); width:154px; height:69px; overflow:visible }
+.p .plumb { top:calc(var(--car-y) - 99px); width:184px; height:82px }
+.plumb .pendulum { transform-origin:81px 7px }
+.plumb .hot { opacity:0 }
+.world-pip { position:absolute; left:calc(var(--pip-x) - 94px); top:calc(var(--pip-y) - 12px);
+  border:0; color:var(--paper); background:transparent; filter:drop-shadow(2px 3px var(--ink));
+  text-shadow:1px 1px var(--ink),-1px -1px var(--ink); }
+.world-pip .portrait { width:36px; height:36px; border:2px solid var(--ink) }
+.p .world-pip { left:calc(var(--pip-x) - 99px) }
+.p .world-pip .portrait { width:56px; height:56px }
+.world-pip .glove { color:var(--gold) }
+.world-pip .cabin { color:var(--paper) }
+.sign { position:absolute; top:355px; left:1280px; transform:rotate(6deg);
+  background:var(--paper); border:3px solid var(--teal); box-shadow:3px 4px var(--ink);
+  padding:4px 11px; text-align:center; font-family:Georgia,serif }
+.sign::after { content:""; position:absolute; top:100%; left:57%; height:47px; width:8px; background:var(--ink) }
+.sign strong { display:block }
+.p .sign { top:776px; left:655px }
+.a .reward { background:var(--paper); border:2px solid var(--ink); border-radius:100px }
+.play .plumb .pendulum { animation:pendulum 3.5s cubic-bezier(.36,.03,.44,1) both }
+.play .plumb .hot { animation:danger-paint 3.5s linear both }
+@keyframes pendulum {
+  0%,8%,100% { transform:rotate(0) }
+  21% { transform:rotate(21deg) }
+  32% { transform:rotate(-30deg) }
+  42% { transform:rotate(-55deg) }
+  50% { transform:rotate(-45deg) }
+  60% { transform:rotate(15deg) }
+  72% { transform:rotate(-7deg) }
+  83% { transform:rotate(3deg) }
+}
+@keyframes danger-paint { 0%,33%,66%,100% { opacity:0 } 42%,48% { opacity:1 } }
+.world-pip:not([aria-pressed=true])::after {
+  content:""; position:absolute; left:100%; top:53%; width:14px; border-top:2px solid currentColor
+}
+.world-pip[aria-pressed=true] { top:calc(var(--pip-y) + 60px) }
+.p .world-pip[aria-pressed=true] { top:calc(var(--pip-y) + 112px) }
+.a .food { left:auto; right:67px; top:278px; transform:rotate(6deg); background:var(--paper); border-color:var(--teal) }
+.p.a .food { right:35px; top:690px }
+.a .keys { left:35px; right:auto; bottom:174px; transform:rotate(-4deg); border-color:var(--teal) }

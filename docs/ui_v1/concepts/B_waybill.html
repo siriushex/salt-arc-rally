@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css">
+<style>
+:root{--pap:#F2ECDC;--ink:#2B2926;--vio:#5B3C88;--red:#B33A2B;--kraft:#C6A271;--carbon:#2F4B87;
+--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='4'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 1 0 1 1 1 1 1 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.B{font-family:"American Typewriter";color:var(--ink)}
+.pap{background:var(--pap);box-shadow:0 2px 0 #0002,0 6px 14px #0003;position:relative}
+.ruled{background:var(--pap) repeating-linear-gradient(0deg,#0000 0 25px,#2F4B8722 25px 26px)}
+.tw{font-family:"American Typewriter";font-stretch:condensed}
+.form{font-family:"Copperplate";font-weight:700;letter-spacing:.08em}
+/* perforation */
+.perf-b{-webkit-mask:radial-gradient(circle 4px at 8px 100%,#0000 98%,#000) 0 0/16px 100% repeat-x}
+.perf-t{-webkit-mask:radial-gradient(circle 4px at 8px 0,#0000 98%,#000) 0 0/16px 100% repeat-x}
+/* rubber stamp */
+.stamp{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:3px;
+ font-family:"Copperplate";font-weight:700;letter-spacing:.1em;-webkit-mask:var(--noise);-webkit-mask-size:200px}
+.top{position:absolute;left:12px;right:12px;top:48px;display:flex;gap:8px;z-index:5;align-items:flex-start}
+.clip{position:absolute;top:-10px;width:16px;height:36px;border:3px solid #8a8780;border-radius:8px;background:#0000}
+.pz{width:44px;height:44px;display:grid;place-items:center;background:var(--ink);color:var(--pap);border-radius:6px}
+.pz svg{width:18px;height:18px}
+.till{background:var(--pap);padding:6px 10px 8px;font:700 24px/1 "American Typewriter";display:flex;gap:6px;align-items:center}
+.till svg{width:20px;height:20px;color:#C9962F;--ic2:#2B2926}
+/* waybill strip */
+.wb{flex:1;padding:6px 10px 8px}
+.wb .h{display:flex;justify-content:space-between;font:700 11px "Copperplate";letter-spacing:.1em;color:var(--carbon)}
+.wb .h b{font:700 15px "American Typewriter";color:var(--ink);letter-spacing:0}
+.wb .road{position:relative;height:18px;margin-top:4px;border-bottom:2px dashed var(--ink)}
+.wb .road .st{position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;border:2px solid var(--vio);margin-left:-8px;background:var(--pap)}
+.wb .road .st.ok{background:var(--vio)}
+.wb .road .car{position:absolute;bottom:-1px;font-size:18px;margin-left:-9px;color:var(--red)}
+/* pippo passport photo */
+.pip{position:absolute;left:14px;bottom:150px;z-index:5;transform:rotate(-3deg)}
+.pip .ph2{width:92px;height:112px;padding:6px 6px 22px;background:#fff;box-shadow:0 4px 10px #0004}
+.pip .ph2 i{display:block;width:100%;height:100%;background:#cbc3b0 url(../src/cut/pippo_ref_head.png) 50% 20%/160% no-repeat;filter:grayscale(.15) sepia(.2)}
+.pip .cap2{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:700 11px "Copperplate";letter-spacing:.06em}
+.pip .staple{position:absolute;top:-4px;left:38px;width:22px;height:5px;background:#9a978f;border-radius:2px}
+.pip .gl{position:absolute;left:100px;top:8px;display:flex;gap:4px}
+.pip .gl span{width:30px;height:30px;border-radius:50%;background:var(--pap);display:grid;place-items:center;box-shadow:0 2px 6px #0004}
+.pip .gl svg{width:20px;height:20px;color:var(--red)}
+.pip .gl span.used{opacity:.55}.pip .gl span.used svg{color:#0000;stroke:var(--ink);stroke-width:1.2}
+/* pedals: rubber */
+.ped{position:absolute;bottom:26px;display:flex;gap:10px;z-index:5}
+.ped b{width:84px;height:96px;border-radius:14px;background:#2B2926e8;color:var(--pap);display:grid;place-items:center;box-shadow:inset 0 -5px 0 #0006}
+.ped b svg{width:34px;height:34px}
+.ped.l{left:14px}.ped.r{right:14px}
+.ped .gas{height:116px;margin-top:-20px;background:var(--red)}
+/* hot food ticket */
+.kh{position:absolute;right:12px;top:118px;z-index:5;background:var(--kraft);padding:6px 10px 6px 12px;display:flex;align-items:center;gap:6px;font:700 20px "American Typewriter";clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.kh svg{width:26px;height:26px;color:#8B4E1F;--ic2:#F4E2B5;--ic3:#E7A933}
+/* wobble: spirit-ink scrawl */
+.wob{position:absolute;left:50%;top:118px;margin-left:-84px;width:168px;z-index:5;text-align:center}
+.wob .t{display:inline-block;background:var(--pap);padding:4px 10px;font:700 12px "Copperplate";letter-spacing:.1em;box-shadow:0 3px 8px #0003}
+.wob .marks{display:flex;justify-content:center;gap:3px;margin-top:5px}
+.wob .marks i{width:8px;height:22px;background:var(--pap);border-radius:2px;box-shadow:0 2px 4px #0004}
+.wob .marks i.on{background:var(--red)}
+.wob .marks i.mid{background:#E0A93B}
+/* menu: clipboard */
+.board{position:absolute;left:20px;right:20px;top:150px;bottom:210px;background:#8C6239;border-radius:14px;padding:30px 14px 14px;z-index:4;box-shadow:0 10px 26px #0006;
+ background-image:repeating-linear-gradient(95deg,#0000 0 18px,#0000000d 18px 20px)}
+.board .cl{position:absolute;left:50%;top:-14px;width:120px;margin-left:-60px;height:40px;background:#9b9890;border-radius:8px 8px 4px 4px;box-shadow:inset 0 -6px 0 #0003}
+.sheet{height:100%;padding:16px 16px 14px}
+.lh{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.lh .t1{font:700 21px "Copperplate";letter-spacing:.05em}
+.lh .t2{font:13px "American Typewriter";color:var(--carbon);margin-top:2px}
+.fld{display:flex;justify-content:space-between;font:15px "American Typewriter";padding:7px 0;border-bottom:1px solid #2F4B8733}
+.fld b{font-weight:700}
+.items{margin-top:8px}
+.items .r{display:flex;align-items:center;gap:10px;font:15px "American Typewriter";padding:4px 0}
+.items .r i{width:44px;height:34px;background:center/contain no-repeat;flex:none}
+.items .r .p{margin-left:auto;font-weight:700}
+.items .r .bx{width:18px;height:18px;border:2px solid var(--ink);flex:none}
+.client{position:absolute;right:18px;bottom:16px;width:96px;height:118px;padding:5px 5px 18px;background:#fff;transform:rotate(4deg);box-shadow:0 4px 10px #0004}
+.client i{display:block;height:100%;background:#d6cbb3 url(../src/cut/nino_ref_head.png) 50% 10%/150% no-repeat}
+.client span{position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 11px Copperplate}
+.signs{position:absolute;left:16px;bottom:22px;color:var(--vio);transform:rotate(-7deg);font-size:15px;padding:8px 12px}
+.tabs{position:absolute;left:14px;right:14px;bottom:24px;display:flex;gap:8px;z-index:5}
+.tabs b{flex:1;height:88px;border-radius:12px 12px 4px 4px;background:var(--kraft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 13px "Copperplate";letter-spacing:.06em;box-shadow:0 4px 10px #0004}
+.tabs b svg{width:28px;height:28px}
+.tabs b.go{flex:1.5;background:var(--red);color:var(--pap)}
+.tabs b.go svg{width:30px;height:30px}
+.hdr{position:absolute;left:14px;right:14px;top:48px;display:flex;justify-content:space-between;z-index:5}
+/* load tag */
+.tag{position:absolute;left:206px;top:300px;z-index:6;transform:rotate(9deg);transform-origin:0 0}
+.tag .str{position:absolute;left:-44px;top:-30px;width:60px;height:46px;border-top:2px solid #f5efe0;border-radius:50% 50% 0 0;transform:rotate(30deg)}
+.tag .t{background:var(--kraft);padding:10px 16px 10px 26px;font:700 34px/1 "American Typewriter";clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);position:relative;box-shadow:0 4px 0 #0003}
+.tag .t::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#222a}
+.offer{position:absolute;left:14px;right:14px;bottom:22px;z-index:5}
+.slip{padding:14px 16px 18px}
+.slip .row2{display:flex;gap:12px;align-items:center}
+.slip .it{width:96px;height:80px;background:url(../src/cut/aquarium.png) center/contain no-repeat;flex:none}
+.slip .q{font:700 12px "Copperplate";letter-spacing:.12em;color:var(--carbon)}
+.slip h3{font:700 27px/1.05 "American Typewriter";margin:2px 0}
+.slip .note{font:14px "American Typewriter";color:#5a554c}
+.bt{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:12px;align-items:center}
+.bt .stamp{height:62px;font-size:19px}
+.bt .s1{color:var(--vio);transform:rotate(-2deg)}
+.bt .s2{color:var(--pap);background:var(--red);border-color:var(--red);outline-color:var(--red);transform:rotate(1.5deg)}
+.bt svg{width:20px;height:20px}
+.stab{position:absolute;right:16px;top:118px;z-index:5;width:66px;padding:8px 8px 10px;text-align:center}
+.stab .lv{height:270px;position:relative;margin:4px auto 6px;width:24px;border:2px solid var(--ink)}
+.stab .lv i{position:absolute;left:0;right:0;height:25%;border-top:1px dashed #2B292655}
+.stab .lv .f{position:absolute;left:2px;right:2px;bottom:2px;height:58%;background:var(--carbon)}
+.stab .lv .a{position:absolute;left:2px;right:2px;bottom:calc(2px + 58%);height:13%;background:repeating-linear-gradient(135deg,var(--red) 0 4px,#0000 4px 8px)}
+.stab .k{font:700 10px "Copperplate";letter-spacing:.06em}
+/* result */
+.res{position:absolute;inset:0;z-index:6}
+.order{position:absolute;left:22px;right:22px;top:100px;bottom:250px;padding:18px 18px}
+.order .ph3{height:186px;background:#fff;padding:7px 7px 30px;transform:rotate(-2deg);box-shadow:0 4px 12px #0004;position:relative;margin:4px 6px 0}
+.order .ph3 i{display:block;height:100%;background:url(../plates/L8-arrive.png) 40% 60%/180% no-repeat;filter:sepia(.3)}
+.order .ph3 span{position:absolute;bottom:6px;left:12px;font:700 14px Copperplate}
+.order .lines{margin-top:14px}
+.order .lines .r{display:flex;justify-content:space-between;font:16px "American Typewriter";padding:5px 0;border-bottom:1px dotted #2B292666}
+.order .lines .r b{font-weight:700}
+.order .lines .x{color:#8a847a;text-decoration:line-through}
+.order .sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:700 15px Copperplate}
+.order .sum b{font:700 40px/1 "American Typewriter";color:var(--ink)}
+.big{position:absolute;left:96px;top:540px;color:var(--red);font-size:44px;padding:8px 18px;transform:rotate(-14deg);z-index:7;background:#B33A2B10}
+.stars{position:absolute;right:30px;top:58px;display:flex;gap:2px;z-index:7}
+.stars svg{width:36px;height:36px;color:var(--vio);-webkit-mask:var(--noise)}
+.stars svg.off{opacity:.25}
+.rb{position:absolute;left:14px;right:14px;bottom:24px;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.rb b{height:80px;border-radius:12px 12px 4px 4px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 16px Copperplate;letter-spacing:.06em;background:var(--kraft);box-shadow:0 4px 10px #0004}
+.rb b.go{background:var(--red);color:var(--pap)}
+.rb svg{width:24px;height:24px}
+</style></head><body class="B">
+<!--ICONS-->
+<div class="sheet-h"><h1>B · «Накладная бюро»</h1><p>Интерфейс — бумаги самого бюро: накладные с перфорацией, бирки на бечёвке, резиновые штампы фиолетовым и красным, машинопись. Диегетично и смешно: каждый рейс оформляется «как положено».</p></div>
+<div class="row">
+
+<div><div class="ph" style="background-image:url(../plates/P0-flyin.png)"><div class="notch"></div>
+ <div class="dim" style="background:#2B292640"></div>
+ <div class="hdr"><div class="pz"><svg class="i"><use href="#i-gear"/></svg></div><div class="till pap"><svg class="i"><use href="#i-coin"/></svg>340</div></div>
+ <div class="board"><div class="cl"></div><div class="sheet ruled pap">
+  <div class="lh"><div class="t1">БРУНО И ПИППО</div><div class="t2">доставка · не влезает? довезём сверху</div></div>
+  <div class="fld"><span>Заказ</span><b>№ 001</b></div>
+  <div class="fld"><span>Клиент</span><b>Нино, ул. Сети</b></div>
+  <div class="fld"><span>Путь</span><b>640 м · брод</b></div>
+  <div class="items">
+   <div class="r"><span class="bx"></span><i style="background-image:url(../src/cut/sideboard.png)"></i>Сервант<span class="p">30</span></div>
+   <div class="r"><span class="bx"></span><i style="background-image:url(../src/cut/aquarium.png)"></i>Аквариум<span class="p">+15</span></div>
+   <div class="r"><span class="bx"></span><i style="background-image:url(../src/cut/cow.png)"></i>Корова<span class="p">+20</span></div>
+   <div class="r" style="color:#7d776c"><span class="bx" style="border-color:#7d776c"></span>…и ещё 2</div>
+  </div>
+  <div class="client"><i></i><span>НИНО</span></div>
+ </div></div>
+ <div class="tabs"><b><svg class="i"><use href="#i-wrench"/></svg>Гараж</b><b class="go"><svg class="i"><use href="#i-go"/></svg>Принять</b><b><svg class="i"><use href="#i-wheel"/></svg>Катать</b></div>
+</div><div class="cap">Меню · заказ на планшете</div></div>
+
+<div><div class="ph" style="background-image:url(../plates/P1-ask.png)"><div class="notch"></div>
+ <div class="top"><div class="pz"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="wb pap perf-b"><div class="h"><span>ПОГРУЗКА</span><b>2 из 5</b></div><div class="road" style="border:0;height:auto;display:flex;gap:4px;margin-top:4px">
+   <i style="width:32px;height:24px;background:url(../src/cut/sideboard.png) center/contain no-repeat"></i><i style="width:32px;height:24px;background:url(../src/cut/aquarium.png) center/contain no-repeat;outline:2px solid var(--red)"></i><i style="width:32px;height:24px;opacity:.3;background:url(../src/cut/safe.png) center/contain no-repeat"></i><i style="width:32px;height:24px;opacity:.3;background:url(../src/cut/cow.png) center/contain no-repeat"></i><i style="width:32px;height:24px;opacity:.3;background:url(../src/cut/piano.png) center/contain no-repeat"></i></div></div>
+  <div class="till pap"><svg class="i"><use href="#i-coin"/></svg>45</div></div>
+ <div class="stab pap"><div class="k">ШАТКОСТЬ</div><div class="lv"><i style="top:25%"></i><i style="top:50%"></i><i style="top:75%"></i><div class="f"></div><div class="a"></div></div><div class="k" style="color:var(--red)">ПИППО<br>ДЕРЖИТ</div></div>
+ <div class="tag"><div class="str"></div><div class="t">+15</div></div>
+ <div class="offer"><div class="slip pap perf-t"><div class="row2"><div class="it"></div><div><div class="q">ЕЩЁ ОДНУ?</div><h3>Аквариум</h3><div class="note">рыбы против</div></div></div>
+  <div class="bt"><div class="stamp s1"><svg class="i"><use href="#i-plus"/></svg>ЕЩЁ</div><div class="stamp s2">ПОЕХАЛИ <svg class="i"><use href="#i-go"/></svg></div></div></div></div>
+</div><div class="cap">Погрузка · бирка и штампы</div></div>
+
+<div><div class="ph" style="background-image:url(../plates/P5-forest.png)"><div class="notch"></div>
+ <div class="top"><div class="pz"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="wb pap perf-b"><div class="h"><span>РЕЙС № 001 · НИНО</span><b>352 м</b></div><div class="road"><div class="st ok" style="left:4%"></div><div class="st" style="left:62%"></div><div class="st" style="left:96%"></div><div class="car" style="left:48%"><svg class="i"><use href="#i-go"/></svg></div></div></div>
+  <div class="till pap"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+ <div class="kh"><svg class="i"><use href="#i-khach"/></svg>0:41</div>
+ <div class="wob"><div class="t">КАЧАЕТ</div><div class="marks"><i class="on"></i><i class="mid"></i><i class="mid"></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="pip"><div class="staple"></div><div class="ph2"><i></i></div><div class="cap2">ПИППО · НАВЕРХУ</div><div class="gl"><span><svg class="i"><use href="#i-glove"/></svg></span><span class="used"><svg class="i"><use href="#i-glove"/></svg></span></div></div>
+ <div class="ped l"><b><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ped r"><b><svg class="i"><use href="#i-brake"/></svg></b><b class="gas"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">HUD · накладная рейса</div></div>
+
+<div><div class="ph" style="background-image:url(../plates/P8-arrive.png)"><div class="notch"></div>
+ <div class="dim" style="background:#2B2926b8"></div>
+ <div class="res">
+  <div class="order pap ruled">
+   <div class="lh" style="text-align:left"><div class="t1" style="font-size:17px">НАКЛАДНАЯ № 001</div><div class="t2">Нино · новый дом</div></div>
+   <div class="ph3"><i></i><span>ДОВЕЗЛИ · 1:12</span></div>
+   <div class="lines">
+    <div class="r"><span>Сервант ★</span><b>30</b></div>
+    <div class="r"><span>Аквариум</span><b>15</b></div>
+    <div class="r"><span>Сейф с золотом</span><b>30</b></div>
+    <div class="r x"><span>Корова (сбежала)</span><span>20</span></div>
+   </div>
+   <div class="sum"><span>ИТОГО В КАССУ</span><b>75</b></div>
+  </div>
+  <div class="stamp big">ДОВЕЗЛИ</div>
+  <div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i off"><use href="#i-star"/></svg></div>
+  <div class="rb"><b><svg class="i"><use href="#i-wheel"/></svg></b><b class="go">СЛЕДУЮЩИЙ <svg class="i"><use href="#i-go"/></svg></b></div>
+ </div>
+</div><div class="cap">Награда · штамп на накладной</div></div>
+
+</div></body></html>

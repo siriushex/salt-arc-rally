@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=840">
+  <title>Приборка · Езда</title>
+  <link rel="stylesheet" href="../hud.css">
+  <style>
+.route { bottom:28px; left:50%; translate:-50% 0; width:298px; height:78px; padding:8px 15px; display:flex; align-items:center; gap:18px; background:var(--ink); color:var(--paper); border-color:var(--paper); }
+.route strong { display:block; margin-top:4px; white-space:nowrap; }
+.load { border-left:1px solid var(--paper); padding-left:18px; flex:1; }
+.needle { display:block; position:relative; margin-top:10px; height:12px; border:2px solid var(--paper); }
+.needle::after { content:""; position:absolute; top:-5px; left:48%; width:5px; height:18px; background:var(--gold); }
+.notice { bottom:28px; left:50%; translate:-50% 0; width:298px; min-height:78px; }
+.portrait .route { bottom:32px; width:232px; gap:10px; padding:8px 10px; }
+.portrait .route .load { padding-left:10px; }
+.cue { bottom:118px; left:50%; translate:-50% 0; }
+.alert .route { visibility:hidden; }
+.alert.play .route { animation: restore 1ms step-end 2.6s forwards; }
+@keyframes restore { to { visibility:visible; } }
+.play .notice { --travel:8px; animation-name: panel-in-out; }
+@keyframes panel-in-out { 0% { opacity:0; transform:translateY(var(--travel)); visibility:visible; } 7%,94% { opacity:1; transform:translateY(0); visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .play .notice { --travel:0px; } }
+</style>
+</head>
+<body class="portrait play">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="local-i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 9.4V2.6M9.6 13.2l-6 3.4M14.4 13.2l6 3.4" stroke="currentColor" stroke-width="2.4"/></symbol><symbol id="local-i-brake" viewBox="0 0 24 24"><path d="M3.2 9.2Q3.2 7 5.4 7h13.2q2.2 0 2.2 2.2l-.8 7.4q-.3 2.2-2.4 2.2H6.4q-2.1 0-2.4-2.2z" fill="currentColor"/><path d="M6.4 10.4h11.2M6.6 13h10.8M6.8 15.6h10.4" stroke="var(--ic2,#0006)" stroke-width="1.6" stroke-linecap="round"/></symbol><symbol id="local-i-gas" viewBox="0 0 24 24"><rect x="7.4" y="2.2" width="9.2" height="19.6" rx="2.6" fill="currentColor"/><path d="M10.4 5.4v13.2M13.6 5.4v13.2" stroke="var(--ic2,#0006)" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
+  <main class="scene" aria-label="Макет HUD «Приборка»">
+    <img class="frame" src="../in/clean/P3-tower.png" alt="">
+    <section class="route plate route-preview" aria-label="Маршрут"><div><small>До кино</small><strong>609 м</strong></div><div class="load"><small>Крен</small><span class="needle" aria-label="Крен в пределах нормы"></span></div></section><nav class="controls" aria-label="Управление машиной"><button type="button" class="steer"><svg class="icon" aria-hidden="true"><use href="#local-i-wheel"/></svg>Руль</button><div class="pedals"><button type="button"><svg class="icon" aria-hidden="true"><use href="#local-i-brake"/></svg>Тормоз</button><button type="button" class="gas"><svg class="icon" aria-hidden="true"><use href="#local-i-gas"/></svg>Газ</button></div></nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css">
+<style>
+:root{--bak:#2A2621;--bak2:#3A342D;--enam:#EFE6D2;--chrome:#B9B4AA;--amber:#F0A63A;--red:#C9412E;--teal:#2F6B67;--ink:#1E1B18}
+.C{font-family:"DIN Condensed";color:var(--enam)}
+.bez{background:var(--bak);border-radius:14px;box-shadow:inset 0 0 0 2px #ffffff14,inset 0 -3px 0 #0006,0 6px 14px #0006}
+.ring{border-radius:50%;background:var(--enam);box-shadow:0 0 0 4px var(--chrome),0 0 0 7px var(--bak),0 6px 14px #0007;position:relative}
+.lbl{font:600 11px "Gill Sans";letter-spacing:.18em;text-transform:uppercase;color:#cfc6b4}
+.top{position:absolute;left:12px;right:12px;top:48px;display:flex;gap:8px;z-index:5;align-items:center}
+.knob{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a433b,#1d1a17 70%);box-shadow:0 0 0 3px var(--chrome),0 4px 8px #0007;display:grid;place-items:center;color:var(--enam)}
+.knob svg{width:18px;height:18px}
+/* odometer drums */
+.odo{display:flex;gap:2px;padding:5px;background:#111;border-radius:6px;box-shadow:inset 0 2px 4px #000,0 0 0 2px var(--chrome)}
+.odo i{font-style:normal;width:20px;height:32px;display:grid;place-items:center;background:linear-gradient(#d9d0bd,#F4ECDA 30%,#F4ECDA 70%,#cbc2ae);color:var(--ink);font:700 26px/1 "DIN Condensed";padding-top:4px;border-radius:2px}
+.odo i.r{background:linear-gradient(#a8331f,#C9412E 30%,#C9412E 70%,#97301f);color:#fff}
+.odo i.roll{background:linear-gradient(#d9d0bd,#F4ECDA 30%,#F4ECDA 70%,#cbc2ae);overflow:hidden;position:relative}
+.cash{display:flex;align-items:center;gap:6px}
+.cash svg{width:22px;height:22px;color:var(--amber);--ic2:#2A2621}
+/* route strip as tuner scale */
+.tun{flex:1;height:50px;position:relative;padding:6px 10px}
+.tun .sc{position:absolute;left:12px;right:12px;bottom:10px;height:16px;background:repeating-linear-gradient(90deg,#EFE6D2aa 0 2px,#0000 2px 9px)}
+.tun .sc2{position:absolute;left:12px;right:12px;bottom:10px;height:8px;background:repeating-linear-gradient(90deg,#EFE6D2 0 2px,#0000 2px 45px)}
+.tun .nd{position:absolute;bottom:4px;width:3px;height:34px;background:var(--red);box-shadow:0 0 6px var(--red)}
+.tun .t{position:absolute;left:12px;top:5px}
+.tun .m{position:absolute;right:12px;top:3px;font:700 18px "DIN Condensed";color:var(--amber)}
+.tun .ck{position:absolute;top:18px;width:8px;height:8px;border-radius:50%;background:#555;box-shadow:0 0 0 2px #111;margin-left:-4px}
+.tun .ck.on{background:var(--amber);box-shadow:0 0 0 2px #111,0 0 8px var(--amber)}
+/* bubble level — tower tilt */
+.lvl{position:absolute;left:50%;top:116px;width:236px;margin-left:-118px;height:52px;z-index:5;padding:8px 10px}
+.lvl .tube{position:relative;height:36px;border-radius:18px;background:linear-gradient(#c9d77b,#e7ee9e 45%,#b8c766);box-shadow:inset 0 3px 6px #0006,0 0 0 2px var(--chrome)}
+.lvl .tube::before,.lvl .tube::after{content:"";position:absolute;top:4px;bottom:4px;width:2px;background:#1e1b18aa;left:calc(50% - 26px)}
+.lvl .tube::after{left:calc(50% + 24px)}
+.lvl .bub{position:absolute;top:7px;left:calc(50% + 16px);width:40px;height:22px;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,#fff,#f4f7d8 40%,#d6df9b);box-shadow:inset 0 -2px 3px #0003}
+.lvl .dz{position:absolute;top:0;bottom:0;width:22%;border-radius:18px;background:repeating-linear-gradient(135deg,#C9412E55 0 4px,#0000 4px 8px)}
+/* khach lamp */
+.kh{position:absolute;right:12px;top:116px;z-index:5;display:flex;align-items:center;gap:8px;padding:6px 10px}
+.lamp{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe2a1,var(--amber) 55%,#a3611a);box-shadow:0 0 14px #F0A63Acc,0 0 0 3px var(--chrome);display:grid;place-items:center}
+.lamp svg{width:20px;height:20px;color:#6b3a10;--ic2:#ffe9b9;--ic3:#fff3c0}
+.kh b{font:700 26px/1 "DIN Condensed";padding-top:4px}
+/* Pippo toggle switch */
+.pip{position:absolute;left:12px;bottom:146px;z-index:5;display:flex;align-items:flex-end;gap:8px}
+.pip .por{width:86px;height:86px}
+.pip .por i{position:absolute;inset:5px;border-radius:50%;background:#d6cbb3 url(../src/cut/pippo_ref_head.png) 50% 14%/150% no-repeat}
+.pip .sw{width:50px;height:96px;padding:8px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.pip .sw .lev{width:12px;height:34px;border-radius:6px;background:linear-gradient(90deg,#8d887e,#f1ede4,#8d887e);transform:translateY(-6px);box-shadow:0 4px 4px #0006}
+.pip .sw .base{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#ddd 20%,#777 60%,#333);margin-top:-12px}
+.pip .gl{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.pip .gl i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd0b0,#E8573A 60%,#7a2414);box-shadow:0 0 10px #E8573Acc,0 0 0 2px var(--chrome)}
+.pip .gl i.off{background:#3b302a;box-shadow:0 0 0 2px var(--chrome)}
+/* pedals: aluminium */
+.ped{position:absolute;bottom:24px;display:flex;gap:10px;z-index:5}
+.ped b{width:84px;height:98px;border-radius:12px;display:grid;place-items:center;color:var(--ink);
+ background:repeating-linear-gradient(90deg,#cfcac0 0 3px,#b9b3a8 3px 6px);box-shadow:inset 0 0 0 3px #e9e5dc,0 6px 0 #6f6a61,0 10px 14px #0007}
+.ped b svg{width:30px;height:30px}
+.ped.l{left:12px}.ped.r{right:12px}
+.ped .gas{height:120px;margin-top:-22px}
+.ped .brk{background:#2A2621;color:var(--enam);box-shadow:inset 0 0 0 3px #4b443b,0 6px 0 #111,0 10px 14px #0007}
+/* menu: tuner dial */
+.dash{position:absolute;left:0;right:0;bottom:0;height:400px;z-index:4;background:linear-gradient(#2f2a24,#1c1916);border-radius:40px 40px 0 0;box-shadow:0 -6px 18px #0008,inset 0 2px 0 #ffffff1a}
+.radio{position:absolute;left:18px;right:18px;top:26px;height:118px;padding:12px 14px}
+.radio .glass{position:absolute;inset:10px;border-radius:10px;background:linear-gradient(#3b2f1e,#1f1913);box-shadow:inset 0 0 0 2px #0008,inset 0 0 22px #F0A63A33}
+.radio .scale{position:absolute;left:24px;right:24px;top:60px;height:20px;background:repeating-linear-gradient(90deg,#F0A63A88 0 2px,#0000 2px 10px)}
+.radio .st{position:absolute;top:22px;font:700 20px "DIN Condensed";color:#F0A63Aaa;letter-spacing:.06em;transform:translateX(-50%)}
+.radio .st.on{color:#ffd98f;text-shadow:0 0 10px #F0A63A}
+.radio .nd{position:absolute;top:18px;bottom:18px;width:3px;background:var(--red);box-shadow:0 0 8px var(--red);left:50%}
+.big{position:absolute;left:50%;bottom:34px;margin-left:-82px;width:164px;height:164px;border-radius:50%;
+ background:radial-gradient(circle at 42% 36%,#e8594a,#C9412E 55%,#7e2416);box-shadow:0 0 0 6px var(--chrome),0 0 0 12px #1b1815,0 12px 22px #000a;display:grid;place-items:center;color:#fff;text-align:center}
+.big b{font:700 34px/1 "DIN Condensed";letter-spacing:.06em;padding-top:6px}
+.big svg{width:30px;height:30px;display:block;margin:0 auto 2px}
+.side{position:absolute;bottom:60px;width:96px;text-align:center}
+.side .knob{width:70px;height:70px;margin:0 auto 8px}
+.side .knob svg{width:28px;height:28px}
+.gauge{position:absolute;left:24px;right:24px;top:96px;z-index:4;display:flex;justify-content:center;gap:14px}
+.logo{position:absolute;left:0;right:0;top:100px;text-align:center;z-index:4}
+.plate{display:inline-block;padding:10px 22px 6px;border-radius:8px;background:linear-gradient(#f6eedc,#d9cfb8);color:var(--ink);box-shadow:0 0 0 3px var(--chrome),0 0 0 6px #1b1815,0 10px 20px #0008}
+.plate .a{font:700 46px/1 "DIN Condensed";letter-spacing:.04em}
+.plate .b{font:600 11px "Gill Sans";letter-spacing:.3em;margin-top:2px;color:var(--teal)}
+.card{position:absolute;left:18px;right:18px;top:250px;z-index:4;padding:12px;display:flex;gap:12px;align-items:center}
+.card .ph{flex:none}
+.card .who{width:78px;height:78px}
+.card .who i{position:absolute;inset:4px;border-radius:50%;background:#d6cbb3 url(../src/cut/nino_ref_head.png) 50% 8%/150% no-repeat}
+.card h3{font:700 26px/1 "DIN Condensed";padding-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:6px;font:700 18px "DIN Condensed";color:var(--amber)}
+.card .meta svg{width:16px;height:16px}
+/* load: gauge for weight/height */
+.hg{position:absolute;right:14px;top:120px;width:120px;height:120px;z-index:5}
+.hg svg{width:100%;height:100%}
+.offer{position:absolute;left:12px;right:12px;bottom:22px;z-index:5;padding:14px}
+.offer .r{display:flex;gap:12px;align-items:center}
+.offer .it{width:96px;height:82px;border-radius:10px;background:#EFE6D2 url(../src/cut/aquarium.png) center/80% no-repeat;box-shadow:0 0 0 3px var(--chrome)}
+.offer h3{font:700 30px/1 "DIN Condensed";padding-top:4px}
+.offer .pr{display:flex;gap:6px;align-items:center;margin-top:4px}
+.offer .bt{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-top:14px}
+.offer .bt b{height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 24px "DIN Condensed";letter-spacing:.06em;padding-top:4px}
+.offer .bt .m{background:#4a433b;box-shadow:inset 0 0 0 2px #6a6157,0 5px 0 #111}
+.offer .bt .g{background:var(--red);box-shadow:inset 0 0 0 2px #e66a55,0 5px 0 #6e2014}
+.offer .bt svg{width:22px;height:22px;margin-top:-4px}
+.flag{position:absolute;left:120px;top:296px;z-index:6;font:700 48px "DIN Condensed";color:#ffd98f;text-shadow:0 0 14px #F0A63A,0 3px 0 #000}
+/* result */
+.res{position:absolute;inset:0;z-index:6}
+.res .scr{position:absolute;left:18px;right:18px;top:78px;padding:14px}
+.res .photo{height:196px;border-radius:10px;background:url(../plates/L8-arrive.png) 40% 60%/180% no-repeat;box-shadow:0 0 0 3px var(--chrome)}
+.res .t1{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}
+.res .t1 b{font:700 38px/1 "DIN Condensed";padding-top:4px}
+.res .lamps{display:flex;gap:8px}
+.res .lamps i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#ffe2a1,var(--amber) 55%,#a3611a);box-shadow:0 0 14px #F0A63Acc,0 0 0 3px var(--chrome)}
+.res .lamps i svg{width:20px;height:20px;color:#6b3a10}
+.res .lamps i.off{background:#3a322a;box-shadow:0 0 0 3px var(--chrome)}
+.res .lamps i.off svg{color:#5a4d40}
+.res .ln{display:flex;justify-content:space-between;font:600 16px "Gill Sans";padding:6px 2px;border-bottom:1px solid #ffffff18}
+.res .ln b{font:700 20px "DIN Condensed"}
+.res .ln.x{color:#8a7f72}
+.res .tot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.rb{position:absolute;left:12px;right:12px;bottom:24px;display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+.rb b{height:76px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 24px "DIN Condensed";letter-spacing:.06em;padding-top:4px}
+.rb svg{width:26px;height:26px;margin-top:-4px}
+</style></head><body class="C">
+<!--ICONS-->
+<div class="sheet-h"><h1>C · «Приборка Снежка»</h1><p>Весь UI — приборная панель машины 70-х: эмаль, бакелит, хром, барабанные счётчики денег и метров, лампы. Устойчивость башни — пузырьковый уровень, Пиппо — тумблер «на крыше / в салоне».</p></div>
+<div class="row">
+
+<div><div class="ph" style="background-image:url(../plates/P0-flyin.png)"><div class="notch"></div>
+ <div class="top"><div class="knob"><svg class="i"><use href="#i-gear"/></svg></div><div style="flex:1"></div><div class="cash"><svg class="i"><use href="#i-coin"/></svg><div class="odo"><i>0</i><i>3</i><i>4</i><i>0</i></div></div></div>
+ <div class="logo"><div class="plate"><div class="a">БРУНО И ПИППО</div><div class="b">ДОСТАВКА · МЕСТИА</div></div></div>
+ <div class="card bez"><div class="ring who"><i></i></div><div><div class="lbl">заказ № 1</div><h3>Нино · сервант и ещё</h3><div class="meta"><span><svg class="i"><use href="#i-pin"/></svg> 640 м</span><span><svg class="i"><use href="#i-coin"/></svg> до 130</span></div></div></div>
+ <div class="dash">
+  <div class="radio"><div class="glass"></div><div class="scale"></div><div class="st" style="left:20%">ГАРАЖ</div><div class="st on" style="left:50%">ЗАКАЗ</div><div class="st" style="left:80%">КАТАТЬ</div><div class="nd"></div></div>
+  <div class="side" style="left:20px"><div class="knob"><svg class="i"><use href="#i-wrench"/></svg></div><div class="lbl">гараж</div></div>
+  <div class="big"><div><svg class="i"><use href="#i-go"/></svg><b>ПУСК</b></div></div>
+  <div class="side" style="right:20px"><div class="knob"><svg class="i"><use href="#i-pin"/></svg></div><div class="lbl">карта</div></div>
+ </div>
+</div><div class="cap">Меню · тюнер режимов и «Пуск»</div></div>
+
+<div><div class="ph" style="background-image:url(../plates/P1-ask.png)"><div class="notch"></div>
+ <div class="top"><div class="knob"><svg class="i"><use href="#i-pause"/></svg></div><div class="bez tun"><div class="lbl t">погрузка · 2 / 5</div><div class="sc"></div><div class="sc2"></div><div class="nd" style="left:38%"></div></div><div class="cash"><div class="odo"><i>0</i><i>4</i><i class="r">5</i></div></div></div>
+ <div class="hg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#EFE6D2" stroke="#B9B4AA" stroke-width="6"/><circle cx="60" cy="60" r="59" fill="none" stroke="#2A2621" stroke-width="3"/>
+  <path d="M24 88A44 44 0 1 1 96 88" fill="none" stroke="#2A2621" stroke-width="2" stroke-dasharray="2 6"/><path d="M82 30A44 44 0 0 1 96 88" fill="none" stroke="#C9412E" stroke-width="8"/>
+  <path d="M60 60L84 34" stroke="#C9412E" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#2A2621"/><text x="60" y="94" text-anchor="middle" font-family="DIN Condensed" font-weight="700" font-size="16" fill="#2A2621">ШАТКО</text></svg></div>
+ <div class="flag">+15</div>
+ <div class="offer bez"><div class="r"><div class="it"></div><div><div class="lbl">ещё?</div><h3>Аквариум</h3><div class="pr"><svg class="i" style="width:20px;height:20px;color:var(--amber);--ic2:#2A2621"><use href="#i-coin"/></svg><div class="odo"><i>+</i><i>1</i><i>5</i></div></div></div></div>
+  <div class="bt"><b class="m"><svg class="i"><use href="#i-plus"/></svg>ЕЩЁ</b><b class="g">ПОЕХАЛИ<svg class="i"><use href="#i-go"/></svg></b></div></div>
+</div><div class="cap">Погрузка · стрелка «шатко»</div></div>
+
+<div><div class="ph" style="background-image:url(../plates/P5-forest.png)"><div class="notch"></div>
+ <div class="top"><div class="knob"><svg class="i"><use href="#i-pause"/></svg></div><div class="bez tun"><div class="lbl t">нино</div><div class="m">352 м</div><div class="sc"></div><div class="sc2"></div><div class="ck on" style="left:34%"></div><div class="ck" style="left:63%"></div><div class="ck" style="left:96%"></div><div class="nd" style="left:50%"></div></div><div class="cash"><div class="odo"><i>0</i><i>7</i><i>5</i></div></div></div>
+ <div class="lvl bez"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="bub"></div></div></div>
+ <div class="kh bez"><div class="lamp"><svg class="i"><use href="#i-khach"/></svg></div><b>0:41</b></div>
+ <div class="pip"><div class="ring por"><i></i></div><div class="bez sw"><div class="lbl" style="font-size:8px;letter-spacing:.1em">крыша</div><div class="lev"></div><div class="base"></div></div><div class="gl"><i></i><i class="off"></i></div></div>
+ <div class="ped l"><b><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ped r"><b class="brk"><svg class="i"><use href="#i-brake"/></svg></b><b class="gas"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">HUD · уровень и тумблер Пиппо</div></div>
+
+<div><div class="ph" style="background-image:url(../plates/P8-arrive.png)"><div class="notch"></div>
+ <div class="dim" style="background:#1c1916c4"></div>
+ <div class="res"><div class="scr bez">
+  <div class="photo"></div>
+  <div class="t1"><b>ДОВЕЗЛИ</b><div class="lamps"><i><svg class="i"><use href="#i-star"/></svg></i><i><svg class="i"><use href="#i-star"/></svg></i><i class="off"><svg class="i"><use href="#i-star"/></svg></i></div></div>
+  <div class="ln"><span>Сервант</span><b>+30</b></div><div class="ln"><span>Аквариум</span><b>+15</b></div><div class="ln"><span>Сейф с золотом</span><b>+30</b></div><div class="ln x"><span>Корова — упала</span><b>0</b></div>
+  <div class="tot"><span class="lbl">в кассу</span><div class="cash"><svg class="i"><use href="#i-coin"/></svg><div class="odo"><i>0</i><i class="r">7</i><i class="r">5</i></div></div></div>
+ </div>
+ <div class="rb"><b style="background:#4a433b;box-shadow:inset 0 0 0 2px #6a6157,0 5px 0 #111"><svg class="i"><use href="#i-wheel"/></svg></b><b style="background:var(--red);box-shadow:inset 0 0 0 2px #e66a55,0 5px 0 #6e2014">СЛЕДУЮЩИЙ<svg class="i"><use href="#i-go"/></svg></b></div></div>
+</div><div class="cap">Награда · лампы и барабаны</div></div>
+
+</div></body></html>

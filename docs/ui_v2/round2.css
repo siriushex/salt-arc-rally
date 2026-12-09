@@ -1,0 +1,178 @@
+:root {
+  --paper:#ede1c8; --ink:#26201b; --rust:#c4552b; --teal:#1e4b49; --gold:#e0a93b;
+  --ease:cubic-bezier(.2,.72,.24,1); --font:18px;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); font:700 var(--font)/1.15 system-ui,sans-serif }
+.frame { position:relative; width:1600px; height:900px; overflow:hidden; isolation:isolate; background:center/100% 100% url(in/clean/L7-field.png) }
+.p { --font:26px }
+.p .frame { width:840px; height:1820px; background-image:url(in/clean/P7-field.png) }
+button { font:inherit; color:inherit; cursor:pointer }
+button:focus-visible { outline:4px solid var(--rust); outline-offset:4px }
+svg.icon { width:1.24em; height:1.24em; flex:none }
+.paper { border:3px solid var(--ink); box-shadow:4px 5px var(--ink); background:var(--paper) }
+.route { display:flex; align-items:center; gap:14px; white-space:nowrap; padding:8px 13px }
+.route strong { font-size:1.27em; font-variant-numeric:tabular-nums }
+.pip { position:relative; display:flex; align-items:center; gap:9px; padding:4px 9px 4px 4px; white-space:nowrap; text-align:left }
+.portrait { width:46px; height:46px; border:2px solid var(--ink); border-radius:50%; background:var(--gold); object-fit:cover }
+.p .portrait { width:58px; height:58px }
+.pip .icon { color:var(--teal) }
+.pip kbd { font:inherit; padding:2px 6px; border:2px solid }
+.pip .cabin { display:none }
+.pip[aria-pressed=true] .cabin { display:inline }
+.pip[aria-pressed=true] .roof, .pip[aria-pressed=true] .icon { display:none }
+.pip[aria-pressed=true] .portrait { background:#a7b6ac }
+.lean { position:relative; flex:none; width:134px; height:32px; --travel:48px }
+.p .lean { width:180px; height:42px; --travel:64px }
+.rail { position:absolute; inset:4px 0; border:2px solid var(--ink); border-radius:20px; background:var(--paper); overflow:hidden }
+.rail::after { content:""; position:absolute; inset:0 20%; border-inline:2px solid var(--ink) }
+.rail::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(130deg,var(--rust) 0 3px,var(--paper) 3px 7px); clip-path:polygon(0 0,20% 0,20% 100%,0 100%,0 0,80% 0,100% 0,100% 100%,80% 100%,80% 0) }
+.needle { position:absolute; left:calc(50% - 10px); top:calc(50% - 9px); width:20px; height:18px; border:2px solid var(--ink); border-radius:10px; background:var(--gold) }
+.arc { width:162px; height:82px }
+.p .arc { width:200px; height:100px }
+.arc svg { width:100%; height:100%; overflow:visible }
+.arc .pivot { transform-origin:81px 83px }
+.pause { padding:5px; line-height:1; display:grid; place-items:center; min-width:36px; min-height:36px }
+.p .pause { min-width:56px; min-height:56px }
+.controls { display:none }
+.p .controls { display:flex; align-items:end; gap:14px; position:absolute; bottom:62px }
+.controls.left { left:42px }
+.controls.right { right:42px }
+.control { display:grid; place-items:center; border:3px solid var(--ink); box-shadow:3px 4px var(--ink); background:rgb(237 225 200 / .79); border-radius:50%; touch-action:none }
+.control:active { background:var(--gold) }
+.wheel { width:144px; height:144px; font-size:60px }
+.brake,.gas { width:82px; height:103px; border-radius:16px; font-size:37px }
+.gas { height:128px }
+.d .gas { background:#e2c47f }
+.d .brake { background:#cf9580 }
+.absolute { position:absolute }
+.cluster { position:absolute; display:flex; align-items:center; gap:12px }
+.layout-a .world { display:contents }
+.layout-a .arc { left:650px; top:331px }
+.layout-a .pip { left:411px; top:493px; border-radius:5px 0 0 5px }
+.layout-a .pip::after { content:""; position:absolute; left:100%; top:26px; width:28px; border-top:3px solid var(--ink); transform:rotate(-30deg); transform-origin:left }
+.layout-a .route { position:absolute; left:1212px; top:242px; border-radius:45% 45% 4px 4px / 17% 17% 4px 4px; flex-direction:column; gap:4px }
+.layout-a .route::after { content:""; position:absolute; top:100%; width:12px; height:38px; background:var(--paper); border:3px solid var(--ink); z-index:-1 }
+.p.layout-a .arc { left:226px; top:819px }
+.p.layout-a .pip { left:34px; top:1323px }
+.p.layout-a .pip::after { left:150px; top:-18px; width:32px; transform:rotate(-70deg) }
+.p.layout-a .route { position:absolute; left:580px; top:638px }
+.layout-b .edge { left:26px; right:26px; top:24px; display:flex; flex-direction:column; gap:7px }
+.layout-b .route { align-self:center; padding:5px 11px }
+.trace { position:relative; height:13px; border:2px solid var(--ink); background:var(--paper); box-shadow:2px 3px var(--ink) }
+.trace b { display:block; height:100%; width:35%; background:var(--teal) }
+.trace b::after { content:""; position:absolute; left:35%; top:-4px; width:14px; height:14px; transform:rotate(45deg); background:var(--gold); border:2px solid var(--ink) }
+.layout-b .pip-pos { left:32px; bottom:32px }
+.side { position:absolute; top:35%; bottom:22%; width:8px; background:var(--paper); border:2px solid var(--ink) }
+.side.left { left:0; transform-origin:left }
+.side.right { right:0; transform-origin:right }
+.side::before { content:""; display:block; width:100%; height:100%; background:var(--rust); opacity:0 }
+.p.layout-b .pip-pos { left:42px; bottom:240px }
+.layout-c .dash { left:50%; bottom:30px; transform:translateX(-50%); gap:0; padding:0 12px; border-radius:12px 12px 4px 4px }
+.dash > * { padding-inline:12px }
+.dash .pip { border:0; border-inline:2px dashed var(--ink); background:transparent; min-height:62px }
+.dash .lean { margin:0 12px 0 0 }
+.p.layout-c .dash { bottom:245px }
+.layout-d .drive-left { left:32px; bottom:32px }
+.layout-d .drive-right { right:32px; bottom:32px; flex-direction:column; align-items:end; gap:7px }
+.layout-d .lean { width:100%; }
+.p.layout-d .drive-left { left:42px; bottom:229px }
+.p.layout-d .drive-right { right:42px; bottom:216px }
+.p.layout-d .drive-right .lean { width:178px }
+.layout-d .route { right:32px; top:24px }
+.layout-e .mast { left:50%; top:26px; transform:translateX(-50%); gap:0; padding-right:11px }
+.mast .pause { border:0; border-right:2px solid var(--ink); background:var(--paper) }
+.mast .trace { width:106px; box-shadow:none }
+.layout-e .pip-pos { left:32px; bottom:32px; padding:0 10px 0 0; border-radius:36px; gap:6px }
+.layout-e .pip { background:none; border:0 }
+.p.layout-e .pip-pos { left:42px; bottom:237px }
+.p .layout-e { --font:26px }
+.event { position:absolute; pointer-events:none; visibility:hidden; opacity:0; z-index:4 }
+.stamp { padding:5px 10px; border:4px double var(--teal); background:var(--paper); color:var(--teal); box-shadow:3px 4px var(--ink); font-size:25px; letter-spacing:.03em; left:0; top:-46px }
+.p .stamp { font-size:28px; top:-55px }
+.catch { position:absolute; top:400px; left:824px; color:var(--teal); background:var(--paper); padding:4px; border:2px solid var(--ink) }
+.catch .icon { display:block; width:36px; height:36px }
+.casse,.food,.keys,.drop { display:flex; align-items:center; gap:9px; padding:7px 11px }
+.casse { right:33px; top:104px; font-size:22px; white-space:nowrap }
+.coin { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; border:2px solid var(--ink); background:var(--gold) }
+.fly { position:absolute; right:115px; top:113px; z-index:6 }
+.food { left:33px; top:105px }
+.keys { right:33px; bottom:126px }
+.drop { left:875px; top:480px; border-color:var(--rust) }
+.drop .icon { transform:rotate(125deg) }
+.p .keys { display:none }
+.p .casse { font-size:28px }
+.p .drop { left:410px; top:1215px }
+.layout-a .casse { right:76px; top:80px }
+.layout-b .casse { top:105px }
+.layout-c .casse { top:auto; right:32px; bottom:106px }
+.layout-d .casse { top:90px }
+.layout-e .mast .casse { left:100%; right:auto; top:-3px; margin-left:6px }
+.p.layout-e .mast .casse { left:auto; right:0; top:calc(100% + 15px) }
+.play .needle { animation:slide 3.5s var(--ease) both }
+.play .pivot { animation:swing 3.5s var(--ease) both }
+.play .side.right { animation:edge 3.5s var(--ease) both }
+.play .side.right::before { animation:ink-in 3.5s linear both }
+.play .stamp { animation:stamp 1.05s var(--ease) 1.69s both }
+.play .pip .icon { animation:reach 3.5s var(--ease) both }
+.play .catch { animation:swipe .52s var(--ease) 1.24s both }
+.play .casse { animation:receipt 2s var(--ease) 1.5s both }
+.play .fly { animation:fly .44s var(--ease) 1.78s both }
+.demo-food .food,.demo-cold .food,.demo-drop .drop { animation:receipt 2.8s var(--ease) both }
+.demo-intro .keys { animation:receipt 10s var(--ease) both }
+@keyframes slide {
+  0%,8%,100% { transform:translateX(0); background:var(--gold) }
+  20% { transform:translateX(calc(var(--travel) * -.23)) }
+  34% { transform:translateX(calc(var(--travel) * .55)); background:var(--gold) }
+  44%,48% { transform:translateX(calc(var(--travel) * .92)) scale(1.16); background:var(--rust) }
+  62% { transform:translateX(calc(var(--travel) * .19)); background:var(--gold) }
+}
+@keyframes swing {
+  0%,8%,100% { transform:rotate(0) }
+  20% { transform:rotate(-13deg) }
+  34% { transform:rotate(32deg) }
+  44%,48% { transform:rotate(59deg); fill:var(--rust) }
+  62% { transform:rotate(11deg) }
+}
+@keyframes edge {
+  0%,8%,100% { transform:scaleX(1) }
+  20% { transform:scaleX(2) }
+  34% { transform:scaleX(4) }
+  44% { transform:scaleX(9) }
+  48% { transform:scaleX(7) }
+  53% { transform:scaleX(9) }
+  65% { transform:scaleX(2) }
+}
+@keyframes ink-in { 0%,8%,100% { opacity:0 } 34% { opacity:.55 } 43%,54% { opacity:1 } 70% { opacity:.1 } }
+@keyframes reach { 0%,31%,66%,100% { transform:none } 48% { transform:translate(5px,-10px) rotate(24deg) scale(1.23) } }
+@keyframes swipe { 0% { visibility:visible; opacity:0; transform:translate(-28px,24px) rotate(-23deg) } 60% { visibility:visible; opacity:1; transform:translate(25px,-3px) rotate(18deg) } 100% { opacity:0; visibility:hidden; transform:translate(12px,4px) } }
+@keyframes stamp { 0% { visibility:visible; opacity:0; transform:scale(1.35) rotate(-15deg) } 17%,77% { visibility:visible; opacity:1; transform:scale(1) rotate(-7deg) } 100% { visibility:hidden; opacity:0; transform:scale(.94) rotate(-7deg) } }
+@keyframes receipt { 0% { visibility:visible; opacity:0; transform:translateY(-8px) } 11%,87% { visibility:visible; opacity:1; transform:translateY(0) } 100% { visibility:hidden; opacity:0; transform:translateY(-4px) } }
+@keyframes fly { 0% { visibility:visible; opacity:0; transform:translate(var(--coin-x,-180px),var(--coin-y,95px)) scale(.7) } 24% { visibility:visible; opacity:1 } 88% { visibility:visible; opacity:1; transform:translate(3px,3px) scale(1) } 100% { visibility:hidden; opacity:0; transform:scale(.7) } }
+.casse { --coin-x:-150px; --coin-y:85px }
+.fly { top:3px; left:5px; right:auto }
+.casse .amount { position:relative }
+.play .amount { animation:credit .24s steps(1,end) 2.15s both }
+.amount::after { content:'81'; display:none }
+.play .amount::after { animation:total 1.35s steps(1,end) 2.15s both; display:block; position:absolute; top:0; left:0; color:var(--ink) }
+@keyframes credit { to { color:transparent } }
+@keyframes total { from { visibility:visible } }
+@media (prefers-reduced-motion:reduce) {
+  .play .stamp,.play .casse,.demo-food .food,.demo-cold .food,.demo-drop .drop,.demo-intro .keys { animation-name:quiet }
+  .play .fly,.play .catch,.play .pip .icon { animation:none }
+  @keyframes quiet { 0%,99% { visibility:visible; opacity:1 } 100% { visibility:hidden; opacity:0 } }
+}
+.layout-b .edge-meter { position:absolute; top:0; right:0; bottom:0; left:0; pointer-events:none }
+.play.layout-b .side.left { animation:left-edge 3.5s var(--ease) both }
+.play.layout-b .side.left::before { animation:left-ink 3.5s linear both }
+@keyframes left-edge { 0%,8%,30%,100% { transform:scaleX(1) } 20% { transform:scaleX(3) } }
+@keyframes left-ink { 0%,8%,30%,100% { opacity:0 } 20% { opacity:.48 } }
+.layout-d .drive-right .lean { --travel:58px; min-width:154px }
+.p.layout-d .drive-right .lean { --travel:66px }
+.layout-d .pedal-gauge { position:relative; display:flex; gap:5px; font-size:var(--font) }
+.p.layout-d .pedal-gauge { display:none }
+.layout-d .pedal-gauge span { border:2px solid var(--ink); padding:3px 8px; background:var(--paper) }
+.play.layout-d .gas,.play.layout-d .pedal-gauge span:last-child { animation:pedal 3.5s steps(1,end) both }
+@keyframes pedal { 36% { border-color:var(--rust); box-shadow:4px 5px var(--rust) } 65% { border-color:var(--ink); box-shadow:3px 4px var(--ink) } }
+.layout-b .trace { box-shadow:2px 3px var(--ink) }
+.edge-meter .side { min-height:80px }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Билет · Езда</title>
+  <link rel="stylesheet" href="../hud.css">
+  <style>
+.route { top:24px; right:24px; width:220px; height:98px; padding:10px 16px; }
+.route strong { display:block; margin:4px 0 7px; }
+.meter { display:block; width:100%; height:5px; background:#9d9078; }
+.meter i { display:block; width:14%; height:100%; background:var(--rust); }
+.notice { top:24px; right:24px; width:298px; min-height:98px; }
+.cue { top:134px; right:24px; }
+.alert .route { visibility:hidden; }
+.alert.play .route { animation: restore 1ms step-end 2.6s forwards; }
+@keyframes restore { to { visibility:visible; } }
+.play .notice { --travel:8px; animation-name: panel-in-out; }
+@keyframes panel-in-out { 0% { opacity:0; transform:translateY(var(--travel)); visibility:visible; } 7%,94% { opacity:1; transform:translateY(0); visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .play .notice { --travel:0px; } }
+</style>
+</head>
+<body class="landscape play">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="local-i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></symbol></defs></svg>
+  <main class="scene" aria-label="Макет HUD «Билет»">
+    <img class="frame" src="../in/clean/L3-tower.png" alt="">
+    <button type="button" class="pause plate" aria-label="Пауза"><svg class="icon" aria-hidden="true"><use href="#local-i-pause"/></svg></button><section class="route plate" aria-label="Маршрут"><small>До кино</small><strong>609 м</strong><span class="meter" aria-label="Пройдено около 14 процентов"><i></i></span></section>
+  </main>
+</body>
+</html>

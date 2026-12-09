@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600">
+  <title>Манёвр · Езда</title>
+  <link rel="stylesheet" href="../hud.css">
+  <style>
+.route { top:24px; left:50%; translate:-50% 0; width:268px; height:76px; display:flex; align-items:center; border-color:var(--ink); }
+.turn { display:grid; place-items:center; width:64px; height:100%; color:var(--paper); background:var(--teal); margin-right:12px; font-size:50px; line-height:1; }
+.route strong { display:block; margin-top:4px; }
+.notice { top:24px; left:50%; translate:-50% 0; width:290px; min-height:76px; }
+.cue { top:112px; left:50%; translate:-50% 0; }
+.alert .route { visibility:hidden; }
+.alert.play .route { animation: restore 1ms step-end 2.6s forwards; }
+@keyframes restore { to { visibility:visible; } }
+.play .notice { --travel:8px; animation-name: panel-in-out; }
+@keyframes panel-in-out { 0% { opacity:0; transform:translateY(var(--travel)); visibility:visible; } 7%,94% { opacity:1; transform:translateY(0); visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .play .notice { --travel:0px; } }
+</style>
+</head>
+<body class="landscape play">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="local-i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></symbol></defs></svg>
+  <main class="scene" aria-label="Макет HUD «Манёвр»">
+    <img class="frame" src="../in/clean/L3-tower.png" alt="">
+    <button type="button" class="pause plate" aria-label="Пауза"><svg class="icon" aria-hidden="true"><use href="#local-i-pause"/></svg></button><section class="route plate" aria-label="Маршрут"><span class="turn" aria-hidden="true">↱</span><div><small>У башни · направо</small><strong>120 м</strong></div></section>
+  </main>
+</body>
+</html>

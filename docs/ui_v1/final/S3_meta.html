@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css"><link rel="stylesheet" href="final.css">
+<style>
+.h2t{font:400 40px/1 "Phosphate";color:var(--paper);text-shadow:3px 3px 0 var(--rust)}
+.hdr{position:absolute;left:14px;right:14px;top:108px;z-index:20;display:flex;align-items:flex-end;justify-content:space-between}
+/* result */
+.res-top{position:absolute;left:18px;right:18px;top:104px;z-index:20;display:flex;align-items:center;justify-content:space-between}
+.res-top .d{font:400 46px/1 "Phosphate";color:var(--paper);text-shadow:3px 3px 0 var(--rust),6px 6px 0 var(--teal)}
+.stars{display:flex;gap:4px}
+.stars svg{width:36px;height:36px;color:var(--must);filter:drop-shadow(2px 2px 0 var(--ink))}
+.stars svg.off{color:#EDE1C844}
+.photo{position:absolute;left:52px;right:52px;top:168px;height:156px;padding:8px 8px 28px;transform:rotate(-2.5deg);z-index:20}
+.photo .im{height:100%;background:url(../plates/L8-arrive.png) 18% 70%/240% no-repeat;filter:sepia(.25);border:2px solid var(--ink)}
+.photo .c{position:absolute;left:12px;bottom:6px;font:700 13px Futura;letter-spacing:.1em}
+.photo .stamp{position:absolute;right:-16px;bottom:-18px;transform:rotate(-12deg);font-size:28px;background:#EDE1C8cc}
+.bill{position:absolute;left:18px;right:18px;top:358px;z-index:20;padding:10px 14px}
+.bill .r{display:flex;align-items:center;gap:8px;font:700 16px Futura;padding:5px 0;border-bottom:2px dotted #26201B33}
+.bill .r i{width:34px;height:26px;flex:none}
+.bill .r b{margin-left:auto;font:700 22px/1 "DIN Condensed";padding-top:3px}
+.bill .r.x{color:#26201B77}.bill .r.x i{filter:grayscale(1) opacity(.5)}
+.bill .r.x b{color:#A43620;font-size:16px}
+.bill .r.tip{color:var(--teal)}
+.star-c{display:flex;gap:6px;margin-top:8px}
+.star-c span{flex:1;display:flex;gap:4px;align-items:center;font:700 10.5px/1.15 Futura;padding:5px 6px;border:2px solid var(--ink)}
+.star-c span svg{width:16px;height:16px;color:var(--must);flex:none}
+.star-c span.off{opacity:.45}
+.sum{position:absolute;left:18px;right:18px;bottom:116px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:8px 14px}
+.sum .v{font:700 48px/1 "DIN Condensed";color:var(--must);display:flex;gap:6px;align-items:center;padding-top:5px}
+.sum .v svg{width:34px;height:34px;--ic2:#26201B;margin-top:-6px}
+.sum .x2{display:flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:2px solid var(--paper);font:700 13px Futura;letter-spacing:.06em}
+.sum .x2 svg{width:20px;height:20px}
+.rb{position:absolute;left:14px;right:14px;bottom:28px;display:grid;grid-template-columns:1fr 1.5fr;gap:12px;z-index:20}
+/* garage */
+.car{position:absolute;left:0;right:0;top:150px;height:270px;background:url(../plates/P3-tower.png) 50% 58%/150% no-repeat;z-index:5;-webkit-mask:linear-gradient(#000 70%,#0000)}
+.up{position:absolute;left:14px;right:14px;top:400px;z-index:20;display:flex;flex-direction:column;gap:10px}
+.uc{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:84px}
+.uc .ic{width:56px;height:56px;border:var(--line);display:grid;place-items:center;flex:none;background:var(--sky)}
+.uc .ic svg{width:32px;height:32px}
+.uc h3{font:700 18px/1.1 Futura}
+.uc .lv{display:flex;gap:3px;margin-top:6px}
+.uc .lv i{width:20px;height:8px;border:2px solid var(--ink)}
+.uc .lv i.on{background:var(--rust)}
+.uc .ef{font:600 14px "Gill Sans";color:var(--ink2);margin-top:4px}
+.uc .buy{margin-left:auto;min-width:84px;height:52px;display:flex;align-items:center;justify-content:center;gap:4px;font:700 24px/1 "DIN Condensed";padding-top:4px;border:var(--line);box-shadow:0 4px 0 var(--ink);background:var(--rust);color:var(--paper);flex:none}
+.uc .buy svg{width:18px;height:18px;color:var(--must);--ic2:#26201B;margin-top:-4px}
+.uc .buy.no{background:var(--paper2);color:#26201B77;box-shadow:none}
+.uc .buy.done{background:var(--ok);color:var(--paper);font:700 13px Futura;letter-spacing:.1em}
+.uc.lock{background:var(--paper2)}
+.uc.lock .ic,.uc.lock h3{opacity:.55}
+.seg{position:absolute;left:14px;right:14px;top:108px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);border:var(--line)}
+.seg b{height:44px;display:flex;align-items:center;justify-content:center;font:700 13px Futura;letter-spacing:.1em;background:var(--paper)}
+.seg b.on{background:var(--ink);color:var(--paper)}
+/* shop */
+.paint{position:absolute;left:14px;right:14px;top:170px;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pt{height:168px;padding:8px;position:relative;display:flex;flex-direction:column}
+.pt .sw{flex:1;border:2px solid var(--ink);position:relative;overflow:hidden}
+.pt .sw svg{position:absolute;left:8px;right:8px;bottom:10px;width:calc(100% - 16px)}
+.pt .n{font:700 15px Futura;margin-top:6px}
+.pt .p{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:3px;background:var(--ink);color:var(--paper);font:700 18px/1 "DIN Condensed";padding:5px 7px 3px}
+.pt .p svg{width:14px;height:14px;color:var(--must);--ic2:#26201B}
+.pt.sel{box-shadow:0 0 0 3px var(--rust),5px 5px 0 3px var(--teal)}
+.pt.sel .p{background:var(--ok)}
+.packs{position:absolute;left:14px;right:14px;bottom:28px;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pk{height:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 6px;position:relative}
+.pk .stack{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center}
+.pk .stack svg{width:38px;height:38px;color:var(--must);--ic2:#26201B;filter:drop-shadow(2px 2px 0 var(--ink));margin:0 -9px}
+.pk b{font:700 26px/1 "DIN Condensed";padding-top:3px}
+.pk .pr{margin-top:6px;width:100%;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:700 15px Futura}
+.pk .best{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--rust);color:var(--paper);border:2px solid var(--ink);font:700 10px Futura;letter-spacing:.12em;padding:3px 6px;white-space:nowrap}
+.noads{position:absolute;left:14px;right:14px;bottom:176px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 12px}
+.noads .ic{width:48px;height:48px;border-radius:50%;background:var(--rust);border:var(--line);display:grid;place-items:center;color:var(--paper);font:700 14px Futura}
+/* map */
+.map{position:absolute;inset:0;background:#D9CBA9;z-index:1;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;z-index:20;transform:translate(-50%,-100%);text-align:center}
+.pin .bd{width:46px;height:46px;border-radius:50%;border:var(--line);background:var(--paper) 50% 10%/150% no-repeat;box-shadow:0 3px 0 var(--ink)}
+.pin .st{display:flex;justify-content:center;margin-top:2px}
+.pin .st svg{width:13px;height:13px;color:var(--must);filter:drop-shadow(1px 1px 0 var(--ink))}
+.pin .st svg.off{color:#26201B33;filter:none}
+.pin.cur .bd{box-shadow:0 0 0 4px var(--rust),0 3px 0 4px var(--ink);width:58px;height:58px}
+.pin.lock .bd{background:var(--paper2);display:grid;place-items:center}
+.pin.lock .bd svg{width:20px;height:20px;opacity:.5}
+.chap{position:absolute;left:14px;right:14px;bottom:28px;z-index:20;padding:12px 14px}
+.chap h3{font:700 20px Futura}
+.chap .rw{display:flex;align-items:center;gap:10px;margin-top:8px}
+.chap .rw .pg{flex:1}
+.chap .rw b{font:700 20px/1 "DIN Condensed";padding-top:3px}
+.chap .gift{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 14px Futura}
+.chap .gift i{width:56px;height:34px;background:url(../src/cut/piano.png) center/contain no-repeat;flex:none}
+/* unlock */
+.ul{position:absolute;left:22px;right:22px;top:200px;z-index:20;text-align:center}
+.ul .k{display:inline-block;padding:6px 12px 5px;font:700 12px Futura;letter-spacing:.24em}
+.ul h2{font:400 48px/0.95 "Phosphate";color:var(--paper);text-shadow:3px 3px 0 var(--rust),6px 6px 0 var(--teal);margin-top:12px}
+.ul .obj{width:300px;height:250px;margin:16px auto 0;background:url(../src/cut/cow.png) center/contain no-repeat,radial-gradient(ellipse 46% 9% at 50% 94%,#26201B88,#0000);filter:drop-shadow(0 0 0 #000)}
+.ul .card{margin-top:14px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center}
+.ul .card .f{width:64px;height:64px;border-radius:50%;border:var(--line);background:#A9BDB7;flex:none;overflow:hidden}
+.ul .card p{font:600 15px/1.3 "Gill Sans"}
+.ul .card p b{font:700 16px Futura;display:block}
+</style></head><body class="F">
+<!--ICONS-->
+<div class="sheet-h"><h1>Финал · 3/4 Награды, улучшения, лавка, прогресс</h1><p>Награда — накладная со штампом; сумма у кнопок. Гараж — карточки с состояниями «Купить / Не хватает / Куплено / Закрыто». Лавка — краски «Снежка» и монеты, без лутбоксов. Карта главы — плакатная долина Местии, 10 заказов.</p></div>
+<div class="row">
+
+<!-- 11 RESULT -->
+<div><div class="ph" style="background-image:url(../plates/P8-arrive.png)"><div class="notch"></div>
+ <div class="scrim" style="background:#1E4B49e0"></div><div class="rays" style="top:-260px;opacity:.5"></div><div class="scrim hlf"></div>
+ <div class="tb"><div style="flex:1"></div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>415</div></div>
+ <div class="res-top"><div class="d">ДОВЕЗЛИ!</div><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i off"><use href="#i-star"/></svg></div></div>
+ <div class="photo pp"><div class="im"></div><div class="c">НИНО · НОВЫЙ ДОМ · 1:12</div></div>
+ <div class="bill pp">
+  <div class="r"><i class="it" style="background-image:url(../src/cut/sideboard.png)"></i>Сервант ★<b>+30</b></div>
+  <div class="r"><i class="it" style="background-image:url(../src/cut/aquarium.png)"></i>Аквариум<b>+15</b></div>
+  <div class="r"><i class="it" style="background-image:url(../src/cut/safe.png)"></i>Сейф с золотом<b>+30</b></div>
+  <div class="r x"><i class="it" style="background-image:url(../src/cut/cow.png)"></i>Корова · сбежала<b>0</b></div>
+  <div class="star-c"><span><svg class="i"><use href="#i-star"/></svg>Главная вещь цела</span><span><svg class="i"><use href="#i-star"/></svg>Почти всё цело</span><span class="off"><svg class="i"><use href="#i-khach"/></svg>Хачапури горячий</span></div>
+ </div>
+ <div class="sum ink"><span class="lab" style="font-size:11px">в кассу</span><span class="v"><svg class="i"><use href="#i-coin"/></svg>+75</span><span class="x2" style="border:0;background:#EDE1C822;border-radius:22px"><svg class="i"><use href="#i-go"/></svg>Видео ×2</span></div>
+ <div class="rb"><div class="btn sec" style="font-size:15px">В бюро</div><div class="btn pri hero">Новый заказ</div></div>
+</div><div class="cap">11 · Награда «Довезли!»</div></div>
+
+<!-- 12 GARAGE -->
+<div><div class="ph" style="background-image:url(../plates/P4-village.png);background-position:50% 20%"><div class="notch"></div>
+ <div class="scrim" style="background:#26201Bc0"></div>
+ <div class="tb"><div class="sq pp"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></div><div style="flex:1;display:flex;align-items:center;padding-left:8px" class="h2t">ГАРАЖ</div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>415</div></div>
+ <div class="seg"><b class="on">СНЕЖОК</b><b>ПИППО</b><b>БЮРО</b></div>
+ <div class="car"></div>
+ <div class="up">
+  <div class="uc pp"><div class="ic"><svg class="i"><use href="#i-strap"/></svg></div><div><h3>Ремни покрепче</h3><div class="lv"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="ef">башня держит на 15% дольше</div></div><div class="buy"><svg class="i"><use href="#i-coin"/></svg>120</div></div>
+  <div class="uc pp"><div class="ic"><svg class="i"><use href="#i-spring"/></svg></div><div><h3>Мягкая подвеска</h3><div class="lv"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="ef">кочки трясут на 20% меньше</div></div><div class="buy no" style="flex-direction:column;gap:0"><span style="display:flex;gap:3px;align-items:center"><svg class="i"><use href="#i-coin"/></svg>480</span><span style="font:700 10px Futura;letter-spacing:.06em">НЕ ХВАТАЕТ</span></div></div>
+  <div class="uc pp"><div class="ic" style="background:var(--must)"><svg class="i"><use href="#i-cart"/></svg></div><div><h3>Широкая решётка</h3><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="ef">6 мест на крыше</div></div><div class="buy done">КУПЛЕНО</div></div>
+  <div class="uc pp lock"><div class="ic"><svg class="i"><use href="#i-fan"/></svg></div><div><h3>Турбины</h3><div class="ef">один перелёт за рейс · после заказа 5</div></div><div class="buy no" style="font:700 13px Futura"><svg class="i" style="color:#26201B77"><use href="#i-lock"/></svg></div></div>
+ </div>
+</div><div class="cap">12 · Гараж (улучшения)</div></div>
+
+<!-- 13 SHOP -->
+<div><div class="ph" style="background-image:url(../plates/P0-flyin.png)"><div class="notch"></div>
+ <div class="scrim" style="background:#1E4B49e6"></div><div class="scrim hlf"></div>
+ <div class="tb"><div class="sq pp"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></div><div style="flex:1;display:flex;align-items:center;padding-left:8px" class="h2t">ЛАВКА</div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>415</div></div>
+ <div class="lab" style="position:absolute;left:16px;top:116px;z-index:20;color:var(--paper);font-size:13px">краска «Снежка»</div>
+ <div class="paint">
+  <div class="pt pp sel"><div class="sw" style="background:#A9BDB7"><i style="position:absolute;inset:-6px;background:url(../src/paint/snow.png) 50% 60%/112% no-repeat"></i></div><div class="n">Снег</div><div class="p"><svg class="i"><use href="#i-check"/></svg></div></div>
+  <div class="pt pp"><div class="sw" style="background:#E2D3B4"><i style="position:absolute;inset:-6px;background:url(../src/paint/rally.png) 50% 60%/112% no-repeat"></i></div><div class="n">Ралли-70</div><div class="p"><svg class="i"><use href="#i-coin"/></svg>600</div></div>
+  <div class="pt pp"><div class="sw" style="background:#A9BDB7"><i style="position:absolute;inset:-6px;background:url(../src/paint/gorge.png) 50% 60%/112% no-repeat"></i></div><div class="n">Ущелье</div><div class="p"><svg class="i"><use href="#i-coin"/></svg>450</div></div>
+  <div class="pt pp"><div class="sw" style="background:#E2D3B4"><i style="position:absolute;inset:-6px;background:url(../src/paint/taxi.png) 50% 60%/112% no-repeat"></i></div><div class="n">Такси «Сванети»</div><div class="p" style="background:var(--rust)">2,49 $</div></div>
+ </div>
+ <div class="noads pp"><div class="ic">БЕЗ</div><div style="flex:1"><div style="font:700 17px Futura">Без рекламы</div><div style="font:600 13px 'Gill Sans';color:var(--ink2)">ролики ×2 остаются по желанию</div></div><div class="btn pri" style="height:48px;padding:0 12px;font-size:15px">3,99 $</div></div>
+ <div class="packs">
+  <div class="pk pp"><div class="stack"><svg class="i"><use href="#i-coin"/></svg></div><b>500</b><div class="pr">0,99 $</div></div>
+  <div class="pk pp hero-r"><span class="best">ВЫГОДНО</span><div class="stack"><svg class="i"><use href="#i-coin"/></svg><svg class="i"><use href="#i-coin"/></svg><svg class="i"><use href="#i-coin"/></svg></div><b>3 000</b><div class="pr" style="background:var(--rust)">4,99 $</div></div>
+  <div class="pk pp"><div class="stack"><svg class="i"><use href="#i-go"/></svg></div><b style="font-size:20px">ролик</b><div class="pr" style="background:var(--ok)">+50</div></div>
+ </div>
+</div><div class="cap">13 · Лавка (краски, монеты)</div></div>
+
+<!-- 14 MAP -->
+<div><div class="ph"><div class="notch"></div>
+ <div class="map"><svg viewBox="0 0 420 910" preserveAspectRatio="none">
+  <path d="M0 0h420v260L330 200 270 250 200 170 130 240 70 190 0 250z" fill="#A9BDB7"/>
+  <path d="M0 250l70-60 60 50 70-70 70 80 60-50 90 60v40H0z" fill="#1E4B49"/>
+  <path d="M0 300l90-30 80 20 90-40 80 30 80-10v60H0z" fill="#2F6B67"/>
+  <path d="M-10 520c80-30 120 30 200 0s140-60 240-20" fill="none" stroke="#537E79" stroke-width="22"/>
+  <path d="M-10 520c80-30 120 30 200 0s140-60 240-20" fill="none" stroke="#EDE1C866" stroke-width="4" stroke-dasharray="10 14"/>
+  <path d="M60 820C120 760 60 700 140 650s160-10 170-90-120-80-60-170 140-40 150-90" fill="none" stroke="#857460" stroke-width="16" stroke-linecap="round"/>
+  <path d="M60 820C120 760 60 700 140 650s160-10 170-90-120-80-60-170 140-40 150-90" fill="none" stroke="#EDE1C8" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g fill="#26201B"><path d="M300 340l4-46 6-6 6 6 4 46z"/><path d="M322 344l3-36 5-5 5 5 3 36z"/><path d="M84 380l3-40 5-5 5 5 3 40z"/></g>
+  <g fill="#1E4B49"><path d="M30 600l14-34 14 34z"/><path d="M50 616l14-34 14 34z"/><path d="M360 640l14-34 14 34z"/><path d="M340 660l14-34 14 34z"/></g>
+  <rect width="420" height="910" fill="url(#ht)"/><defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#26201B" opacity=".12"/></pattern></defs>
+ </svg></div>
+ <div class="tb"><div class="sq pp"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></div><div style="flex:1;display:flex;align-items:center;padding-left:8px" class="h2t">МЕСТИА</div><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>415</div></div>
+ <div class="pin" style="left:64px;top:808px"><div class="bd" style="background-color:var(--rust);display:grid;place-items:center;color:var(--paper)"><svg class="i" style="width:22px;height:22px"><use href="#i-shed"/></svg></div></div>
+ <div class="pin" style="left:118px;top:690px"><div class="bd" style="background-image:url(../src/cut/nino_ref_head.png)"></div><div class="st"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i off"><use href="#i-star"/></svg></div></div>
+ <div class="pin cur" style="left:280px;top:620px"><div class="bd" style="background:#A9BDB7 url(../src/cut/aquarium.png) center/80% no-repeat"></div><div class="st"><svg class="i off"><use href="#i-star"/></svg><svg class="i off"><use href="#i-star"/></svg><svg class="i off"><use href="#i-star"/></svg></div></div>
+ <div class="pin" style="left:248px;top:470px"><div class="bd" style="background:#E2D3B4 url(../src/cut/dishcrate.png) center/80% no-repeat"></div></div>
+ <div class="pin lock" style="left:290px;top:360px"><div class="bd"><svg class="i"><use href="#i-lock"/></svg></div></div>
+ <div class="pin lock" style="left:370px;top:290px"><div class="bd"><svg class="i"><use href="#i-lock"/></svg></div></div>
+ <div class="chap pp hero-r"><div class="lab" style="color:var(--rust)">глава 1 · долина</div><h3>Щит Гочи на въезде</h3><div class="rw"><div class="pg"><i style="width:7%"></i></div><b>2 / 30 ★</b></div><div class="gift"><i></i>Рояль откроется после заказа 5 · за 30 ★ — щит бюро</div></div>
+</div><div class="cap">14 · Карта главы (прогресс)</div></div>
+
+<!-- 15 UNLOCK -->
+<div><div class="ph" style="background-image:url(../plates/P4-village.png)"><div class="notch"></div>
+ <div class="scrim" style="background:#C4552Be8"></div><div class="rays" style="top:80px;opacity:.45"></div><div class="scrim hlf"></div>
+ <div class="ul"><div class="k ink">НОВЫЙ ГРУЗ В ГОРОДЕ</div><h2>КОРОВА<br>ПРИНЦЕССА</h2><div class="obj"></div>
+  <div class="card pp"><div class="f" style="background:#A9BDB7 url(../src/cut/dato.png) 50% 4%/150% no-repeat"></div><p><b>Дато, пастух</b>«Везите стоя. Лёжа она обижается».</p></div></div>
+ <div style="position:absolute;left:14px;right:14px;bottom:28px;z-index:20"><div class="btn sec" style="height:68px">Отлично</div></div>
+</div><div class="cap">15 · Разблокировка нового груза</div></div>
+
+</div></body></html>

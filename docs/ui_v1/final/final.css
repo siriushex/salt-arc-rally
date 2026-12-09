@@ -1,0 +1,162 @@
+/* «Плакат Местии» — final UI direction (hybrid A + D signs + C level + B stamp).
+   Tokens map 1:1 to the Godot theme (docs/ui_v1/UI_SPEC.md). */
+:root{
+ --paper:#EDE1C8; --paper2:#E2D3B4; --ink:#26201B; --ink2:#4A4036;
+ --rust:#C4552B; --rust-d:#9C3F1F; --teal:#1E4B49; --teal-l:#2F6B67;
+ --must:#E0A93B; --sky:#A9BDB7; --ok:#5E7F45; --pippo:#C96A36;
+ --line:2px solid var(--ink);
+ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .15 0 0 0 0 .12 0 0 0 0 .1 0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+ --halftone:radial-gradient(circle,#26201B 1.1px,#0000 1.4px) 0 0/6px 6px;
+}
+.F{font-family:"Futura";color:var(--ink)}
+/* Type scale (dp at 1x): display 56 Phosphate · h1 28 Futura Bold · h2 20 · body 16 · label 12 caps +.16em · numbers DIN Condensed */
+.disp{font-family:"Phosphate";font-weight:400}
+.num{font-family:"DIN Condensed";font-weight:700}
+.lab{font:700 12px "Futura";letter-spacing:.16em;text-transform:uppercase}
+/* Panels: flat paper + 2dp ink keyline, no blur shadow. Print offset only on .hero */
+.pp{background:var(--paper);border:var(--line);position:relative}
+.pp::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.2;mix-blend-mode:multiply;pointer-events:none}
+.ink{background:var(--ink);color:var(--paper);border:var(--line)}
+.hero{box-shadow:5px 5px 0 var(--teal)}
+.hero-r{box-shadow:5px 5px 0 var(--rust)}
+.hd{box-shadow:0 4px 0 var(--ink)}
+/* Buttons: primary = rust slab with arrow notch; 64dp tall; pressed = offset collapses */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;font:700 19px "Futura";letter-spacing:.12em;text-transform:uppercase;border:var(--line);position:relative}
+.btn svg{width:22px;height:22px}
+.btn.pri{background:var(--rust);color:var(--paper);box-shadow:0 5px 0 var(--ink)}
+.btn.sec{background:var(--paper);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper);box-shadow:0 5px 0 #000}
+.btn.press{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.dis{background:var(--paper2);color:#26201B66;box-shadow:none;border-color:#26201B55}
+.btn .sub{font:700 13px "DIN Condensed";letter-spacing:.04em;opacity:.8}
+/* top bar: 3 slots */
+.tb{position:absolute;left:14px;right:14px;top:48px;display:flex;gap:8px;z-index:20;align-items:stretch}
+.sq{width:48px;height:48px;display:grid;place-items:center;flex:none}
+.sq svg{width:20px;height:20px}
+.coins{height:48px;display:flex;align-items:center;gap:6px;padding:2px 12px 0 8px;font:700 28px/1 "DIN Condensed";flex:none}
+.coins svg{width:24px;height:24px;color:var(--must);--ic2:#26201B;margin-top:-4px}
+.coins.p{background:var(--paper)}
+.lvl{height:48px;display:flex;align-items:center;gap:8px;padding:0 10px;flex:none}
+.lvl .b{width:34px;height:34px;border-radius:50%;background:var(--must);border:var(--line);display:grid;place-items:center;font:700 20px "DIN Condensed";padding-top:3px}
+/* route strip with level */
+.rt{flex:1;height:48px;position:relative;padding:0 12px}
+.rt .t{position:absolute;left:12px;top:7px}
+.rt .m{position:absolute;right:12px;top:6px;font:700 19px/1 "DIN Condensed"}
+.rt .ln{position:absolute;left:14px;right:14px;top:30px;height:4px;background:var(--ink)}
+.rt .dn{position:absolute;left:14px;top:30px;height:4px;background:var(--rust)}
+.rt .tk{position:absolute;top:19px;width:13px;height:16px;margin-left:-6px;color:var(--ink)}
+.rt .car{position:absolute;top:24px;width:20px;height:12px;margin-left:-10px;background:var(--rust);border:1.5px solid var(--ink);clip-path:polygon(0 100%,14% 30%,62% 0,100% 50%,100% 100%)}
+/* bubble level (tower balance) — flat poster version */
+.bl{position:absolute;left:50%;top:106px;width:196px;margin-left:-98px;height:34px;z-index:20}
+.bl .tube{position:absolute;inset:0;border-radius:17px;background:var(--paper);border:var(--line);overflow:hidden}
+.bl .dz{position:absolute;top:0;bottom:0;width:24%;background:repeating-linear-gradient(135deg,var(--rust) 0 5px,#0000 5px 10px)}
+.bl .mk{position:absolute;top:5px;bottom:5px;width:2px;background:var(--ink)}
+.bl .bub{position:absolute;top:6px;width:36px;height:18px;border-radius:50%;background:var(--must);border:2px solid var(--ink);margin-left:-18px}
+.bl .bub::after{content:"";position:absolute;left:7px;top:3px;width:10px;height:4px;border-radius:50%;background:#fff9}
+/* warning triangle (pulses on danger) */
+.warn{position:absolute;z-index:21}
+.warn svg{width:100%;height:100%;overflow:visible}
+/* hot khachapuri timer */
+.kh{position:absolute;right:14px;top:106px;height:40px;display:flex;align-items:center;gap:6px;padding:2px 10px 0 6px;z-index:20}
+.kh svg{width:28px;height:28px;color:#B97A34;--ic2:#F3E3B8;--ic3:#E0A93B;margin-top:-3px}
+.kh b{font:700 25px/1 "DIN Condensed"}
+.kh.cold svg{color:#8a8173;--ic3:#cfc6b4}
+.kh.cold b{color:#8a8173}
+/* Pippo badge: the button (tap = inside/outside). Gloves = status lamps */
+.pip{position:absolute;left:14px;bottom:150px;z-index:20;width:92px}
+.pip .ring{width:92px;height:92px;border-radius:50%;border:var(--line);background:var(--pippo);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink)}
+.pip .face{width:74px;height:74px;border-radius:50%;border:var(--line);background:var(--paper) url(../src/cut/pippo_ref_head.png) 50% 12%/150% no-repeat}
+.pip .st{margin:8px auto 0;width:max-content;padding:4px 8px 3px;font:700 11px "Futura";letter-spacing:.14em;background:var(--ink);color:var(--paper)}
+.pip .gl{position:absolute;left:98px;top:16px;display:flex;flex-direction:column;gap:6px}
+.pip .gl i{width:22px;height:22px;display:block;color:var(--paper)}
+.pip .gl i svg{width:22px;height:22px;filter:drop-shadow(1.5px 1.5px 0 var(--ink))}
+.pip .gl i.used{opacity:.35}
+.pip.in .ring{background:var(--teal)}
+.pip.in .face{filter:grayscale(.4);background-position:50% 30%}
+/* pedals: gas 1.5x height, pictograms, 24dp from gesture bar */
+.ped{position:absolute;bottom:28px;display:flex;gap:10px;z-index:20;align-items:flex-end}
+.ped b{width:82px;height:92px;display:grid;place-items:center;border:var(--line);background:var(--paper);box-shadow:0 5px 0 var(--ink)}
+.ped b svg{width:34px;height:34px}
+.ped.l{left:14px}.ped.r{right:14px}
+.ped .brk{background:var(--ink);color:var(--paper);box-shadow:0 5px 0 #000}
+.ped .gas{background:var(--rust);color:var(--paper);height:138px}
+.ped .hint{position:absolute;bottom:-20px;left:0;right:0;text-align:center}
+/* item chip */
+.it{background:center/contain no-repeat}
+/* sun rays: reward only */
+.rays{position:absolute;left:50%;width:760px;height:760px;margin-left:-380px;border-radius:50%;background:repeating-conic-gradient(#E0A93B2a 0 6deg,#0000 6deg 12deg);-webkit-mask:radial-gradient(circle,#000 25%,#0000 68%)}
+/* stamp */
+.stamp{display:inline-flex;align-items:center;justify-content:center;border:4px solid var(--rust);outline:2px solid var(--rust);outline-offset:3px;color:var(--rust);font:400 40px/1 "Phosphate";letter-spacing:.04em;padding:6px 16px 4px;
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' seed='4'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 1 0 1 1 1 1 1 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)'/></svg>") 0 0/200px}
+/* mountain + tower silhouette band (menu header instead of sun rays) */
+.ridge{position:absolute;left:0;right:0;height:120px;background:var(--teal);clip-path:polygon(0 100%,0 62%,9% 40%,16% 52%,27% 18%,36% 44%,44% 30%,52% 46%,61% 8%,70% 38%,78% 26%,86% 44%,94% 30%,100% 42%,100% 100%)}
+.hlf{position:absolute;inset:0;background:var(--halftone);opacity:.12}
+.scrim{position:absolute;inset:0}
+/* tab bar: 5 slots, center raised */
+.nav{position:absolute;left:10px;right:10px;bottom:24px;height:88px;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:6px;align-items:end;z-index:20}
+.nav b{height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:700 11px "Futura";letter-spacing:.1em;text-transform:uppercase;background:var(--paper);border:var(--line);box-shadow:0 4px 0 var(--ink);position:relative}
+.nav b svg{width:26px;height:26px}
+.nav b.main{height:96px;background:var(--rust);color:var(--paper);font-size:15px;box-shadow:5px 5px 0 var(--teal),0 0 0 0}
+.nav b.main svg{width:34px;height:34px}
+.nav b .dot{position:absolute;right:6px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rust);border:2px solid var(--ink)}
+.nav b.lock{background:var(--paper2);color:#26201B77}
+/* progress bar */
+.pg{height:14px;border:var(--line);background:var(--paper);position:relative}
+.pg i{position:absolute;left:0;top:0;bottom:0;background:var(--must)}
+.pg i.r{background:var(--rust)}
+/* annotations (spec callouts on sheets) */
+.ann{position:absolute;z-index:40;font:600 12px "Gill Sans";color:#fff;background:#0E6E8Ccc;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.ann::before{content:attr(data-n);display:inline-block;width:16px;height:16px;border-radius:50%;background:#fff;color:#0E6E8C;text-align:center;font:700 11px/16px "Gill Sans";margin-right:5px}
+/* --- review v1 fixes (Codex + blind) --- */
+
+.bl{width:150px;margin-left:-75px;height:26px;top:104px}
+.bl .tube{border-radius:13px}
+.bl .bub{top:3px;width:28px;height:16px;margin-left:-14px}
+.bl .mk{top:4px;bottom:4px}
+.kh{top:104px;height:36px}
+.kh .lab{font-size:10px;letter-spacing:.1em}
+/* Pippo control: one pill, state + action */
+.pp2{position:absolute;left:14px;bottom:128px;z-index:20;height:56px;width:184px;display:flex;align-items:center;gap:8px;padding:0 10px 0 6px;background:var(--paper);border:var(--line);box-shadow:0 4px 0 var(--ink);border-radius:28px}
+.pp2 .f{width:44px;height:44px;border-radius:50%;border:var(--line);background:var(--pippo) url(../src/cut/pippo_ref_head.png) 50% 12%/150% no-repeat;flex:none}
+.pp2 .s{font:700 15px/1 "Futura"}
+.pp2 .a{font:700 11px/1 "Futura";letter-spacing:.08em;color:var(--rust);margin-top:4px;text-transform:uppercase}
+.pp2 .g{margin-left:auto;display:flex;gap:3px}
+.pp2 .g svg{width:18px;height:18px;color:var(--pippo)}
+.pp2 .g svg.used{color:#26201B33}
+.pp2.in{background:var(--teal);color:var(--paper)}
+.pp2.in .f{background-color:var(--teal-l);filter:grayscale(.3)}
+.pp2.in .a{color:var(--must)}
+/* controls v2: arrows left; round dark-red brake + tall green gas right */
+.ctl{position:absolute;bottom:26px;z-index:20;display:flex;gap:10px;align-items:flex-end}
+.ctl.l{left:14px}.ctl.r{right:14px}
+.ctl .ar{width:80px;height:84px;display:grid;place-items:center;background:var(--paper);border:var(--line);box-shadow:0 5px 0 var(--ink)}
+.ctl .ar svg{width:32px;height:32px}
+.ctl .bk{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#A43620;color:#FFF1D6;border:var(--line);box-shadow:0 5px 0 var(--ink)}
+.ctl .gs{width:84px;height:128px;border-radius:14px;display:grid;place-items:center;background:#2F5B43;color:#FFF1D6;border:var(--line);box-shadow:0 5px 0 var(--ink)}
+.ctl svg{width:34px;height:34px}
+/* stability forecast bar inside offer card */
+.sb{margin-top:8px}
+.sb .bar{height:14px;border:var(--line);background:var(--paper2);position:relative;overflow:hidden}
+.sb .cur{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.sb .fc{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--must) 0 4px,#0000 4px 8px)}
+.sb .fc.r{background:repeating-linear-gradient(135deg,#A43620 0 4px,#0000 4px 8px)}
+.sb .th{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.sb .w{display:flex;justify-content:space-between;margin-top:4px;font:700 14px "Futura"}
+
+.pp2{width:206px}
+.pp2 .s,.pp2 .a{white-space:nowrap}
+.ctl .bk,.ctl .gs{flex-direction:column;gap:2px;display:flex;align-items:center;justify-content:center;font:700 10px "Futura";letter-spacing:.14em;text-transform:uppercase}
+.ctl .bk::after{content:"тормоз"}.ctl .gs::after{content:"газ"}
+.ctl .bk svg{width:38px;height:38px;--ic2:#A43620}.ctl .gs svg{width:40px;height:40px;--ic2:#2F5B43}
+.pp2{width:218px}.pp2 .g svg{width:16px;height:16px}
+.kh .lab{line-height:1;display:block;margin-bottom:1px}.kh b{display:block}
+
+/* final review fixes */
+.pp2 .g{background:var(--ink);border-radius:12px;padding:4px 6px;gap:4px}
+.pp2 .g svg{width:18px;height:18px;color:var(--must)}
+.pp2 .g svg.used{color:#EDE1C833}
+.ctl .ar{box-shadow:0 3px 0 var(--ink)}
+.nav b:not(.main){box-shadow:none}
+.mini{position:absolute;z-index:22;left:242px;bottom:126px;display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--paper);border:var(--line);border-radius:24px}
+.mini svg{width:40px;height:40px}
+.mini b{font:700 13px Futura}

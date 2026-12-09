@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+1-hold (1280, 720)
+2-turn (1280, 720)
+3-ragdoll (1280, 720)
+4-landed (1280, 720)
+5-up (1280, 720)

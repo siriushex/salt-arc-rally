@@ -1,0 +1,165 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css">
+<style>
+:root{--paper:#EDE1C8;--rust:#C4552B;--teal:#1E4B49;--ink:#26201B;--must:#E0A93B;--sky:#A9BDB7;
+--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .15 0 0 0 0 .12 0 0 0 0 .1 0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.A{font-family:"Futura";color:var(--ink)}
+.paper{background:var(--paper);position:relative}
+.paper::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.22;mix-blend-mode:multiply;pointer-events:none}
+.disp{font-family:"Phosphate";font-weight:400;letter-spacing:.01em}
+.num{font-family:"DIN Condensed";font-weight:700}
+/* print offset: flat second-ink shadow, no blur */
+.off{box-shadow:5px 5px 0 var(--teal)}
+.offr{box-shadow:5px 5px 0 var(--rust)}
+.top{position:absolute;left:14px;right:14px;top:48px;display:flex;gap:8px;align-items:stretch;z-index:5}
+.chip{height:46px;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:15px}
+.cash{background:var(--ink);color:var(--paper);font:700 26px/1 "DIN Condensed";padding-top:4px}
+.cash svg{color:var(--must);--ic2:#26201B;width:22px;height:22px;margin-top:-4px}
+.sq{width:46px;justify-content:center;padding:0}
+.sq svg{width:20px;height:20px}
+/* route ribbon */
+.route{flex:1;background:var(--paper);height:46px;position:relative;padding:0 12px}
+.route .ln{position:absolute;left:14px;right:14px;top:27px;height:4px;background:var(--ink)}
+.route .done{position:absolute;left:14px;top:27px;height:4px;background:var(--rust)}
+.route .tk{position:absolute;top:13px;width:14px;height:18px;color:var(--ink);margin-left:-7px}
+.route .car{position:absolute;top:19px;width:20px;height:12px;margin-left:-10px;background:var(--rust);clip-path:polygon(0 100%,14% 30%,62% 0,100% 50%,100% 100%)}
+.route .lab{position:absolute;left:14px;top:5px;font:700 11px "Futura";letter-spacing:.14em;text-transform:uppercase}
+.route .m{position:absolute;right:14px;top:3px;font:700 17px "DIN Condensed"}
+/* pippo sun badge */
+.pip{position:absolute;left:14px;bottom:150px;width:96px;height:96px;border-radius:50%;
+ background:repeating-conic-gradient(var(--must) 0 10deg,var(--rust) 10deg 20deg);display:grid;place-items:center;z-index:5}
+.pip .face{width:76px;height:76px;border-radius:50%;background:var(--paper) url(../src/cut/pippo_ref_head.png) 50% 12%/150% no-repeat;border:3px solid var(--ink)}
+.pip .gl{position:absolute;right:-30px;top:6px;display:flex;flex-direction:column;gap:4px}
+.pip .gl svg{width:26px;height:26px;color:var(--paper);filter:drop-shadow(2px 2px 0 var(--ink))}
+.pip .gl svg.used{color:#0000;stroke:var(--paper);opacity:.6}
+.pip .tag{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font:700 11px "Futura";letter-spacing:.16em;padding:4px 8px 3px;white-space:nowrap}
+/* pedals */
+.ped{position:absolute;bottom:26px;display:flex;gap:10px;z-index:5}
+.ped b{width:84px;height:96px;display:grid;place-items:center;background:var(--paper)}
+.ped b svg{width:34px;height:34px}
+.ped.l{left:14px}.ped.r{right:14px}
+.ped .gas{background:var(--rust);color:var(--paper);height:112px;margin-top:-16px}
+.ped .brk{background:var(--ink);color:var(--paper)}
+/* tilt arc */
+.tilt{position:absolute;left:50%;top:128px;width:220px;margin-left:-110px;height:70px;z-index:4}
+.tilt svg{width:220px;height:70px;overflow:visible}
+/* khach timer */
+.kh{position:absolute;right:14px;top:104px;background:var(--paper);display:flex;align-items:center;gap:6px;padding:6px 10px 4px;z-index:5}
+.kh svg{width:26px;height:26px;color:#C98A3A;--ic2:#F3E3B8;--ic3:#E0A93B}
+.kh .num{font-size:24px}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;font:700 19px "Futura";letter-spacing:.12em;text-transform:uppercase;height:64px}
+.btn.go{background:var(--rust);color:var(--paper);clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%)}
+.btn.more{background:var(--paper);color:var(--ink)}
+.btn svg{width:22px;height:22px}
+/* menu */
+.sun{position:absolute;left:50%;top:150px;width:640px;height:640px;margin-left:-320px;border-radius:50%;
+ background:repeating-conic-gradient(#E0A93B22 0 6deg,#0000 6deg 12deg);mask:radial-gradient(circle,#000 30%,#0000 70%)}
+.logo{position:absolute;left:24px;right:24px;top:96px;text-align:center;z-index:3}
+.logo .l1{font:400 64px/0.92 "Phosphate";color:var(--paper);text-shadow:4px 4px 0 var(--rust),8px 8px 0 var(--teal);letter-spacing:.01em}
+.logo .l2{display:inline-block;margin-top:14px;background:var(--ink);color:var(--paper);font:700 13px "Futura";letter-spacing:.3em;padding:6px 12px 5px}
+.order{position:absolute;left:18px;right:18px;bottom:150px;z-index:5;display:flex}
+.order .who{width:118px;background:var(--teal) url(../src/cut/nino_ref_head.png) 50% 0/140% no-repeat}
+.order .body{flex:1;padding:14px 14px 12px}
+.order .k{font:700 11px "Futura";letter-spacing:.2em;color:var(--rust)}
+.order h3{font:700 24px/1.05 "Futura";margin:4px 0 6px}
+.order .meta{display:flex;gap:12px;font:700 20px "DIN Condensed";align-items:center}
+.order .meta svg{width:20px;height:20px}
+.order .loads{display:flex;gap:4px;margin-top:8px}
+.order .loads i{width:44px;height:36px;background:#0000 center/contain no-repeat}
+.tabs{position:absolute;left:18px;right:18px;bottom:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;z-index:5}
+.tabs b{height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 12px "Futura";letter-spacing:.14em;text-transform:uppercase;background:var(--paper)}
+.tabs b svg{width:28px;height:28px}
+.tabs b.on{background:var(--ink);color:var(--paper)}
+/* load offer */
+.offer{position:absolute;left:18px;right:18px;bottom:28px;z-index:5}
+.offer .card{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.offer .it{width:108px;height:92px;background:var(--sky) url(../src/cut/aquarium.png) center/86% no-repeat;flex:none}
+.offer .q{font:700 13px "Futura";letter-spacing:.2em;color:var(--rust)}
+.offer h3{font:700 27px/1 "Futura";margin:3px 0 6px}
+.offer .pr{font:700 34px/1 "DIN Condensed";display:flex;align-items:center;gap:6px}
+.offer .pr svg{width:26px;height:26px;color:var(--must);--ic2:#26201B}
+.offer .btns{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:12px}
+.meter{position:absolute;right:18px;top:118px;width:64px;z-index:5;text-align:center}
+.meter .col{height:300px;background:var(--paper);position:relative;padding:8px}
+.meter .bar{position:absolute;left:12px;right:12px;bottom:10px;top:10px;background:repeating-linear-gradient(0deg,#26201B18 0 2px,#0000 2px 14px)}
+.meter .fill{position:absolute;left:12px;right:12px;bottom:10px;height:58%;background:var(--must)}
+.meter .add{position:absolute;left:12px;right:12px;bottom:calc(10px + 58%);height:14%;background:repeating-linear-gradient(135deg,var(--rust) 0 5px,var(--paper) 5px 10px)}
+.meter .zone{position:absolute;left:4px;right:4px;top:10px;height:22%;border-top:3px solid var(--rust)}
+.meter .zone span{position:absolute;right:0;top:-24px;font:700 11px "Futura";letter-spacing:.1em;color:var(--paper);background:var(--rust);padding:2px 4px}
+.meter .lab{margin-top:8px;background:var(--ink);color:var(--paper);font:700 10px "Futura";letter-spacing:.16em;padding:5px 0}
+.plus{position:absolute;left:150px;top:300px;font:400 54px "Phosphate";color:var(--must);text-shadow:3px 3px 0 var(--ink);transform:rotate(-8deg);z-index:6}
+/* result */
+.res{position:absolute;inset:0;z-index:6}
+.res .stamp{position:absolute;left:22px;right:22px;top:70px;text-align:center}
+.res .stamp .d{font:400 64px/1 "Phosphate";color:var(--paper);text-shadow:4px 4px 0 var(--rust),8px 8px 0 var(--teal)}
+.stars{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.stars svg{width:46px;height:46px;color:var(--must);filter:drop-shadow(3px 3px 0 var(--ink))}
+.stars svg.off{color:#EDE1C855}
+.photo{position:absolute;left:44px;right:44px;top:250px;height:232px;padding:10px 10px 38px;transform:rotate(-2.6deg)}
+.photo .img{height:100%;background:url(../plates/L8-arrive.png) 40% 60%/180% no-repeat;filter:sepia(.25) contrast(1.05)}
+.photo .c{position:absolute;bottom:8px;left:14px;font:700 15px "Futura";letter-spacing:.12em}
+.lines{position:absolute;left:22px;right:22px;top:510px;padding:14px 16px}
+.lines .r{display:flex;justify-content:space-between;align-items:center;font:700 16px "Futura";padding:6px 0;border-bottom:2px dotted #26201B44}
+.lines .r .v{font:700 22px "DIN Condensed"}
+.lines .r.bad{opacity:.5;text-decoration:line-through}
+.lines .tot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.lines .tot .v{font:700 44px/1 "DIN Condensed";color:var(--rust);display:flex;gap:6px;align-items:center}
+.lines .tot .v svg{width:32px;height:32px;color:var(--must);--ic2:#26201B}
+.res .btns{position:absolute;left:22px;right:22px;bottom:28px;display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+</style></head><body class="A">
+<!--ICONS-->
+<div class="sheet-h"><h1>A · «Плакат Интуриста»</h1><p>Графика горного турплаката 70-х: четыре краски, бумажное зерно, сдвиг печати вместо теней и обводок. Солнечный диск — сквозной мотив (Пиппо, звёзды, меню).</p></div>
+<div class="row">
+
+<!-- 1 MENU -->
+<div><div class="ph" style="background-image:url(../plates/P0-flyin.png)"><div class="notch"></div>
+ <div class="dim" style="background:#26201B30"></div>
+ <div class="sun"></div>
+ <div class="top"><div class="chip sq paper off"><svg class="i"><use href="#i-gear"/></svg></div><div style="flex:1"></div><div class="chip cash off"><svg class="i"><use href="#i-coin"/></svg>340</div></div>
+ <div class="logo"><div class="l1">БРУНО<br>И ПИППО</div><div class="l2">ДОСТАВКА · МЕСТИА</div></div>
+ <div class="order paper offr"><div class="who"></div><div class="body"><div class="k">ЗАКАЗ № 1</div><h3>Нино переезжает</h3>
+  <div class="meta"><span><svg class="i"><use href="#i-coin"/></svg> 30–130</span><span><svg class="i" style="color:#C98A3A;--ic2:#F3E3B8;--ic3:#E0A93B"><use href="#i-khach"/></svg> 1:30</span><span><svg class="i"><use href="#i-pin"/></svg> 640 м</span></div>
+  <div class="loads"><i style="background-image:url(../src/cut/sideboard.png)"></i><i style="background-image:url(../src/cut/aquarium.png)"></i><i style="background-image:url(../src/cut/safe.png)"></i><i style="background-image:url(../src/cut/cow.png)"></i><i style="background-image:url(../src/cut/piano.png)"></i></div></div></div>
+ <div class="tabs"><b class="on"><svg class="i"><use href="#i-go"/></svg>Рейс</b><b><svg class="i"><use href="#i-wrench"/></svg>Гараж</b><b><svg class="i"><use href="#i-wheel"/></svg>Покатушки</b></div>
+</div><div class="cap">Меню · двор бюро</div></div>
+
+<!-- 2 LOAD -->
+<div><div class="ph" style="background-image:url(../plates/P1-ask.png)"><div class="notch"></div>
+ <div class="top"><div class="chip sq paper off"><svg class="i"><use href="#i-pause"/></svg></div><div class="chip paper off" style="flex:1;font-weight:700;letter-spacing:.06em">НИНО · ПОГРУЗКА 2/5</div><div class="chip cash off"><svg class="i"><use href="#i-coin"/></svg>45</div></div>
+ <div class="meter off"><div class="col"><div class="bar"></div><div class="fill"></div><div class="add"></div><div class="zone"><span>ШАТКО</span></div></div><div class="lab">БАШНЯ</div></div>
+ <div class="plus">+15</div>
+ <div class="offer"><div class="card paper off"><div class="it"></div><div><div class="q">ЕЩЁ?</div><h3>Аквариум</h3><div class="pr"><svg class="i"><use href="#i-coin"/></svg>+15</div></div></div>
+  <div class="btns"><div class="btn more paper off"><svg class="i"><use href="#i-plus"/></svg>Ещё</div><div class="btn go">Поехали <svg class="i"><use href="#i-go"/></svg></div></div></div>
+</div><div class="cap">Погрузка · «Ещё?»</div></div>
+
+<!-- 3 HUD -->
+<div><div class="ph" style="background-image:url(../plates/P5-forest.png)"><div class="notch"></div>
+ <div class="top"><div class="chip sq paper off"><svg class="i"><use href="#i-pause"/></svg></div>
+  <div class="route off"><div class="lab">НИНО</div><div class="m">352 м</div><div class="ln"></div><div class="done" style="width:46%"></div>
+   <svg class="tk" style="left:36%"><use href="#i-tower"/></svg><svg class="tk" style="left:64%"><use href="#i-tower"/></svg><svg class="tk" style="left:93%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:48%"></div></div>
+  <div class="chip cash off"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+ <div class="kh off"><svg class="i"><use href="#i-khach"/></svg><span class="num">0:41</span></div>
+ <div class="tilt"><svg viewBox="0 0 220 70"><path d="M10 64A100 100 0 0 1 210 64" fill="none" stroke="#EDE1C8" stroke-width="10"/><path d="M10 64A100 100 0 0 1 44 18" fill="none" stroke="#C4552B" stroke-width="10"/><path d="M176 18A100 100 0 0 1 210 64" fill="none" stroke="#C4552B" stroke-width="10"/><path d="M110 64L128 4" stroke="#26201B" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="64" r="7" fill="#26201B"/></svg></div>
+ <div class="pip"><div class="face"></div><div class="gl"><svg class="i"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div><div class="tag">НАВЕРХУ</div></div>
+ <div class="ped l"><b class="off"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b class="off"><svg class="i"><use href="#i-go"/></svg></b></div>
+ <div class="ped r"><b class="brk offr"><svg class="i"><use href="#i-brake"/></svg></b><b class="gas off"><svg class="i"><use href="#i-gas"/></svg></b></div>
+</div><div class="cap">HUD рейса</div></div>
+
+<!-- 4 RESULT -->
+<div><div class="ph" style="background-image:url(../plates/P8-arrive.png)"><div class="notch"></div>
+ <div class="dim" style="background:#1E4B49d9"></div><div class="sun" style="top:-120px"></div>
+ <div class="res">
+  <div class="stamp"><div class="d">ДОВЕЗЛИ!</div><div class="stars"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i off"><use href="#i-star"/></svg></div></div>
+  <div class="photo paper off"><div class="img"></div><div class="c">НИНО · НОВЫЙ ДОМ</div></div>
+  <div class="lines paper offr">
+   <div class="r"><span>★ Сервант</span><span class="v">+30</span></div>
+   <div class="r"><span>Аквариум</span><span class="v">+15</span></div>
+   <div class="r"><span>Сейф с золотом</span><span class="v">+30</span></div>
+   <div class="r bad"><span>Корова</span><span class="v">+20</span></div>
+   <div class="tot"><span style="font:700 13px Futura;letter-spacing:.2em">В КАССУ</span><span class="v"><svg class="i"><use href="#i-coin"/></svg>+75</span></div></div>
+  <div class="btns"><div class="btn more paper off"><svg class="i"><use href="#i-wheel"/></svg></div><div class="btn go">Новый заказ</div></div>
+ </div>
+</div><div class="cap">Награда · «Довезли!»</div></div>
+
+</div></body></html>

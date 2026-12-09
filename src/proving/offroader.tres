@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="RallyTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/vehicle_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+model_name = "Вездеход «Барс»"
+mass_kg = 1850.0
+wheelbase = 2.55
+track_width = 1.62
+body_size = Vector3(1.82, 0.9, 3.62)
+roof_size = Vector3(1.6, 0.62, 1.9)
+roof_center = Vector3(0, 0.62, 0.25)
+front_drive_share = 0.5
+wheel_radius = 0.42
+suspension_rest = 0.55
+suspension_travel = 0.25
+spring_rate = 36000.0
+damper_rate = 4300.0
+engine_force = 11500.0
+boost_force = 0.0
+brake_force = 16000.0
+top_speed = 24.0
+boost_speed = 24.0
+reverse_speed = 6.5
+hop_speed = 0.0
+sand_grip = 0.8
+wet_sand_grip = 0.85
+water_grip = 0.5
+asphalt_grip = 0.9
+rear_grip = 0.95
+handbrake_grip = 0.3
+steering_low_speed = 36.0
+steering_high_speed = 15.0
+grass_grip = 0.7
+dirt_grip = 0.8
+mud_grip = 0.56
+corn_grip = 0.6
+mud_resistance = 0.1
+field_resistance = 0.13
+rebound_ratio = 1.25
+anti_roll = 3600.0
+air_drag = 0.7
+yaw_assist = 0.7
+com_y = -0.02
+steering_rate = 3.2

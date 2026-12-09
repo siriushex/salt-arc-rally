@@ -1,0 +1,93 @@
+:root {
+  --paper:#ede1c8; --ink:#26201b; --rust:#c4552b; --teal:#1e4b49; --gold:#e0a93b;
+  --ease:cubic-bezier(.2,.72,.24,1); --snap:cubic-bezier(.2,.85,.35,1.35);
+  --size:18px; --car-x:747px; --car-y:419px; --pip-x:716px; --pip-y:469px;
+  --reward-x:945px; --reward-y:420px;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); font:700 var(--size)/1.12 system-ui,sans-serif }
+.frame { position:relative; isolation:isolate; overflow:hidden; width:1600px; height:900px;
+  background:center/cover url(in/clean/L7-field.png) }
+.p { --size:26px; --car-x:367px; --car-y:947px; --pip-x:298px; --pip-y:1010px;
+  --reward-x:530px; --reward-y:990px }
+.p .frame { width:840px; height:1820px; background-image:url(in/clean/P7-field.png) }
+button { font:inherit; color:inherit; cursor:pointer; padding:0; touch-action:manipulation }
+button:focus-visible { outline:4px solid var(--rust); outline-offset:4px }
+.icon { width:1.26em; height:1.26em; flex:none; vertical-align:middle }
+.portrait { display:block; width:52px; height:52px; object-fit:cover; background:var(--gold); border-radius:50% }
+.p .portrait { width:64px; height:64px }
+.pip { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; min-height:40px }
+.p .pip { min-width:56px; min-height:56px }
+.pip .cabin { display:none }
+.frame:has(.pip[aria-pressed=true]) .roof { display:none }
+.frame:has(.pip[aria-pressed=true]) .cabin { display:inline }
+.pip kbd { font:inherit }
+.pip .glove { color:var(--teal) }
+.controls { display:none }
+.p .controls { display:contents }
+.control { position:absolute; display:grid; place-items:center; border:3px solid var(--ink);
+  box-shadow:3px 4px var(--ink); background:rgb(237 225 200 / .8); touch-action:none }
+.control:active { background:var(--gold) }
+.wheel { left:44px; bottom:54px; width:146px; height:146px; border-radius:50%; font-size:62px }
+.brake,.gas { bottom:54px; width:86px; height:110px; border-radius:18px; font-size:38px }
+.brake { right:145px }
+.gas { right:44px; height:132px }
+.event { position:absolute; z-index:5; visibility:hidden; opacity:0; pointer-events:none }
+.paper { background:var(--paper); border:3px solid var(--ink); box-shadow:4px 5px var(--ink); padding:7px 11px }
+.food { left:36px; top:89px }
+.keys { right:34px; bottom:44px }
+.p .keys { display:none }
+.drop { left:calc(var(--car-x) + 145px); top:calc(var(--car-y) + 120px); color:var(--ink); border-color:var(--rust) }
+.drop .icon { transform:rotate(125deg) }
+.stamp { left:calc(var(--reward-x) - 25px); top:calc(var(--reward-y) - 55px);
+  color:var(--teal); background:var(--paper); border:4px double; padding:4px 8px; font-weight:950 }
+.reward { left:var(--reward-x); top:var(--reward-y); display:flex; gap:9px; align-items:center; white-space:nowrap }
+.reward .icon,.flying { color:var(--gold); --ic2:var(--ink); filter:drop-shadow(1px 2px var(--ink)) }
+.flying { left:calc(var(--reward-x) + 12px); top:calc(var(--reward-y) + 8px) }
+.catch-hand { left:calc(var(--car-x) + 98px); top:calc(var(--car-y) + 55px);
+  color:var(--gold); font-size:33px; filter:drop-shadow(2px 2px var(--ink)) }
+.play .stamp { animation:stamp .95s var(--snap) 1.48s both }
+.play .reward { animation:hold 2s var(--ease) 1.5s both }
+.play .flying { animation:coin-hop .42s var(--ease) 1.58s both }
+.play .catch-hand { animation:grab .39s var(--snap) 1.25s both }
+.play .total-before { animation:remove-total .01s steps(1) 2s forwards }
+.play .total-after { animation:show-total .01s steps(1) 2s forwards }
+.total-after { display:none }
+.play .total-after { display:inline; visibility:hidden; position:absolute; right:11px }
+.play .pip .glove { animation:reach 3.5s var(--ease) both }
+.frame:has(.pip[aria-pressed=true]) :is(.stamp,.reward,.flying,.catch-hand) { animation:none }
+.demo-food .food,.demo-drop .drop { animation:hold 2.8s var(--ease) both }
+.demo-intro .keys { animation:intro 10s var(--ease) both }
+@keyframes hold {
+  0% { visibility:visible; opacity:0 }
+  9%,88% { visibility:visible; opacity:1 }
+  100% { visibility:hidden; opacity:0 }
+}
+@keyframes intro { 0%,97% { visibility:visible; opacity:1 } 100% { visibility:hidden; opacity:0 } }
+@keyframes stamp {
+  0% { visibility:visible; opacity:0; transform:rotate(-12deg) scale(1.48) }
+  24%,78% { visibility:visible; opacity:1; transform:rotate(-8deg) scale(1) }
+  100% { visibility:hidden; opacity:0; transform:rotate(-8deg) scale(.93) }
+}
+@keyframes coin-hop {
+  0% { visibility:visible; opacity:1; transform:translate(calc(var(--car-x) - var(--reward-x)),calc(var(--car-y) - var(--reward-y) + 65px)) scale(.7) }
+  45% { opacity:1; transform:translate(-72px,-45px) scale(1.18) }
+  92% { opacity:1; transform:translate(0,0) }
+  100% { visibility:hidden; opacity:0; transform:scale(.6) }
+}
+@keyframes grab {
+  0% { visibility:visible; opacity:0; transform:translate(-36px,14px) rotate(-23deg) }
+  60% { visibility:visible; opacity:1; transform:translate(11px,-10px) rotate(24deg) }
+  100% { visibility:hidden; opacity:0; transform:translate(4px,2px) }
+}
+@keyframes reach { 0%,33%,63%,100% { transform:none } 43% { transform:translate(5px,-7px) rotate(24deg) } }
+@keyframes remove-total { to { opacity:0 } }
+@keyframes show-total { to { visibility:visible } }
+@media (prefers-reduced-motion:reduce) {
+  .play .stamp { animation-name:hold }
+  .play :is(.flying,.catch-hand,.pip .glove) { animation:none }
+}
+.play .frame:has(.pip[aria-pressed=true]) .drop { animation:hold 1.94s var(--ease) 1.56s both }
+.pip[aria-pressed=true] .portrait { background:#a7b6ac; filter:saturate(.42) }
+.pip:active .portrait { transform:scale(.92) }
+.event[aria-hidden=true] { pointer-events:none }

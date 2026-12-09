@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мир говорит сам · Езда</title>
+  <link rel="stylesheet" href="../hud-v2.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../hud-v2.js"></script>
+</head>
+<body class="a p" data-scene="drive">
+  <!--ICONS-->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="local-i-tower" viewBox="0 0 24 24"><path d="M8.2 22.4l1.1-15.6L8 6.1V3.6l4-2.2 4 2.2v2.5l-1.3.7 1.1 15.6z" fill="currentColor"/><rect x="11" y="5.2" width="2" height="2.6" fill="var(--ic2,#0005)"/></symbol>
+<symbol id="local-i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1" fill="currentColor"/></symbol>
+<symbol id="local-i-glove" viewBox="0 0 24 24"><path d="M7.2 21.4V13L4.1 10.2c-.9-.9.2-2.5 1.4-1.7l1.9 1.3V4.6c0-1.3 2-1.3 2 0V9h.3V3.4c0-1.3 2.1-1.3 2.1 0V9h.3V4c0-1.3 2-1.3 2 0v5h.3V6c0-1.3 2-1.2 2 0v8.6c0 3-1.3 4.6-2.6 5.2v1.6z" fill="currentColor"/><path d="M7 17.6h9.6" stroke="var(--ic2,#0004)" stroke-width="1.6"/></symbol>
+<symbol id="local-i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 9.4V2.6M9.6 13.2l-6 3.4M14.4 13.2l6 3.4" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="local-i-brake" viewBox="0 0 24 24"><path d="M3.2 9.2Q3.2 7 5.4 7h13.2q2.2 0 2.2 2.2l-.8 7.4q-.3 2.2-2.4 2.2H6.4q-2.1 0-2.4-2.2z" fill="currentColor"/><path d="M6.4 10.4h11.2M6.6 13h10.8M6.8 15.6h10.4" stroke="var(--ic2,#0006)" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="local-i-gas" viewBox="0 0 24 24"><rect x="7.4" y="2.2" width="9.2" height="19.6" rx="2.6" fill="currentColor"/><path d="M10.4 5.4v13.2M13.6 5.4v13.2" stroke="var(--ic2,#0006)" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="local-i-khach" viewBox="0 0 24 24"><path d="M1.6 15.2C5 11.6 8.6 10.5 12 10.5s7 1.1 10.4 4.7c-3.4 3.6-7 4.6-10.4 4.6s-7-1-10.4-4.6z" fill="currentColor"/><ellipse cx="12" cy="15.2" rx="5.6" ry="2.6" fill="var(--ic2,#fff8)"/><circle cx="12.4" cy="15" r="1.9" fill="var(--ic3,#f2b134)"/><path d="M8.6 8.6c-1-1.4 1-2.2 0-3.8M12 8.2c-1-1.6 1-2.4 0-4.2M15.4 8.6c-1-1.4 1-2.2 0-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="local-i-up" viewBox="0 0 24 24"><path d="M12 2.6l7.6 8.2h-4.8v10.6H9.2V10.8H4.4z" fill="currentColor"/></symbol>
+<symbol id="local-i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="currentColor"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="var(--ic2,#0003)" stroke-width="1.4"/><path d="M10.4 17V9.2l1.6-2.4 1.6 2.4V17z" fill="var(--ic2,#0003)"/></symbol>
+  </svg>
+  <main class="frame" aria-label="Бруно везёт груз по Местии">
+      <svg class="plumb" viewBox="0 0 162 72" role="img" aria-label="Отвес груза">
+        <path d="M6 22Q81 106 156 22" fill="none" stroke="#26201b" stroke-width="9"/>
+        <path d="M6 22Q81 106 156 22" fill="none" stroke="#ede1c8" stroke-width="5"/>
+        <path class="hot" d="M122 47L156 22" fill="none" stroke="#c4552b" stroke-width="6"/>
+        <path d="M81 57v9M34 41l-5 8m99-8 5 8" stroke="#26201b" stroke-width="3"/>
+        <g class="pendulum" stroke="#26201b" stroke-width="2.5"><path d="M81 7v44" stroke="#ede1c8" stroke-width="5"/><path d="M81 7v44"/><path d="M81 48l10 8-10 12-10-12z" fill="#e0a93b"/></g>
+        <circle cx="81" cy="7" r="5" fill="#ede1c8" stroke="#26201b" stroke-width="3"/>
+      </svg>
+      <button type="button" class="pip world-pip" aria-pressed="false" aria-label="Пиппо на крыше. Пересадить в салон"><img class="portrait" src="../../ui_v1/src/cut/pippo_ref_head.png" alt=""><svg class="icon glove roof" aria-hidden="true"><use href="#local-i-glove"/></svg><span class="cabin">В салоне</span></button>
+      <div class="sign"><svg class="icon " aria-hidden="true"><use href="#local-i-tower"/></svg> Арка<strong>609 м</strong></div>
+      <div class="controls">
+        <button type="button" class="control wheel" aria-label="Руль"><span><svg class="icon " aria-hidden="true"><use href="#local-i-wheel"/></svg></span></button>
+        <button type="button" class="control brake" aria-label="Тормоз"><svg class="icon " aria-hidden="true"><use href="#local-i-brake"/></svg></button>
+        <button type="button" class="control gas" aria-label="Газ"><svg class="icon " aria-hidden="true"><use href="#local-i-gas"/></svg></button>
+      </div>
+      <div class="event food paper"><svg class="icon " aria-hidden="true"><use href="#local-i-khach"/></svg> <span>Хачапури · 0:29</span></div>
+      <div class="event keys paper">WASD · руль и газ　 Q · Пиппо　 R · на дорогу　 C · камера</div>
+      <div class="event drop paper"><svg class="icon " aria-hidden="true"><use href="#local-i-up"/></svg> Груз на обочине</div>
+      <div class="event catch-hand"><svg class="icon " aria-hidden="true"><use href="#local-i-glove"/></svg></div>
+      <div class="event stamp">ПОЙМАЛ!</div>
+      <div class="event reward paper"><svg class="icon " aria-hidden="true"><use href="#local-i-coin"/></svg> <span>+12</span></div>
+      <div class="event flying"><svg class="icon " aria-hidden="true"><use href="#local-i-coin"/></svg></div>
+  </main>
+</body>
+</html>

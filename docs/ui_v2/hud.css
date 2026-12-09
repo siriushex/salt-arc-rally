@@ -1,0 +1,81 @@
+:root {
+  --paper: #ede1c8;
+  --ink: #26201b;
+  --rust: #a63e20;
+  --teal: #1e4b49;
+  --gold: #e0a93b;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+  --ease-in: cubic-bezier(.4,0,1,1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #26201b; font: 600 22px/1.1 system-ui, sans-serif; }
+.scene { width: 1600px; height: 900px; position: relative; overflow: hidden; isolation: isolate; }
+.portrait .scene { width: 840px; height: 1820px; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.scene > section, .scene > nav, .scene > button { position: absolute; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: none; }
+button:focus-visible { outline: 4px solid white; outline-offset: 4px; }
+.plate { background: var(--paper); border: 3px solid var(--ink); }
+.icon { width: 30px; height: 30px; flex: none; vertical-align: middle; }
+.pause { top: 24px; left: 24px; width: 60px; height: 60px; display: grid; place-items: center; padding: 0; }
+.route { font-variant-numeric: tabular-nums; }
+small { display: block; font-size: 15px; letter-spacing: .10em; text-transform: uppercase; }
+strong { font-size: 30px; }
+.controls { bottom: 56px; left: 32px; right: 32px; display: flex; justify-content: space-between; pointer-events: none; }
+.pedals { display: flex; align-items: flex-end; gap: 20px; }
+.controls button {
+  display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--paper);
+  background: #26201bd9; border: 3px solid var(--paper); pointer-events: auto;
+  width: 124px; height: 124px; font-size: 17px;
+}
+.controls .steer { width: 144px; height: 144px; border-radius: 50%; align-self: flex-end; }
+.controls .gas { height: 138px; }
+.controls .icon { width: 40px; height: 40px; }
+.controls button:active { background: var(--teal); }
+
+.notice {
+  display: grid; width: max-content; min-height: 60px;
+  min-width: 230px; pointer-events: none; background: var(--ink); color: var(--paper);
+  border: 2px solid var(--paper);
+}
+.notice > div {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; padding: 11px 16px;
+  opacity: 0; visibility: hidden;
+}
+.notice .warning { color: #fff1d8; background: var(--rust); opacity: 1; visibility: visible; }
+.notice .caught { color: #fff1d8; background: var(--teal); }
+.sweep { display: inline-flex; gap: 4px; align-items: end; }
+.sweep i { width: 6px; height: 12px; background: currentColor; }
+.sweep i:nth-child(2) { height: 18px; }
+.sweep i:nth-child(3) { height: 24px; }
+.play .notice { animation: notice-window 2.6s linear both; }
+.play .warning { animation: warning-window 1s linear both; }
+.play .caught { animation: caught-window 1.6s linear 1s both; }
+.play .sweep i:last-child { animation: tick 420ms ease-in-out 2 alternate; }
+.play .cue { animation: entry 180ms var(--ease-out) both, exit 140ms var(--ease-in) 2.2s forwards; }
+.cue { white-space: nowrap; padding: 10px 14px; background: var(--ink); color: var(--paper); }
+@keyframes notice-window {
+  0% { opacity: 0; visibility: visible; }
+  7%, 94% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes warning-window {
+  0%, 90% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes caught-window {
+  0% { opacity: 0; visibility: visible; }
+  9%, 100% { opacity: 1; visibility: visible; }
+}
+@keyframes tick { to { opacity: .35; } }
+@keyframes entry { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes exit { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .play .sweep i:last-child { animation: none; }
+  .play .cue { animation: exit 140ms linear 2.2s forwards; }
+  .scene { --travel: 0px; }
+}
+.play .route-preview { animation: entry 180ms var(--ease-out) both, exit 140ms var(--ease-in) 2.2s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .play .route-preview { animation: exit 140ms linear 2.2s forwards; }
+}

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="RallyTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/vehicle_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+model_name = "Tesla Roadster Rocket"
+electric = true
+flight_capable = true
+mass_kg = 1760.0
+wheelbase = 2.82
+track_width = 1.76
+body_size = Vector3(1.89, 0.49, 4.38)
+roof_size = Vector3(1.51, 0.34, 1.73)
+roof_center = Vector3(0, 0.49, 0.2)
+front_drive_share = 0.42
+wheel_radius = 0.35
+suspension_rest = 0.328
+suspension_travel = 0.095
+spring_rate = 47000.0
+damper_rate = 6200.0
+engine_force = 14800.0
+boost_force = 6650.0
+brake_force = 19400.0
+top_speed = 34.0
+boost_speed = 42.0
+hop_speed = 3.55
+sand_grip = 0.74
+asphalt_grip = 1.03
+rear_grip = 0.94
+steering_low_speed = 33.0
+steering_high_speed = 13.6

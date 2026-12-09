@@ -1,0 +1,214 @@
+:root {
+  --ink: #24211f;
+  --paper: #fff1d2;
+  --rust: #ab351f;
+  --green: #214f43;
+  --ease: cubic-bezier(.2,.8,.25,1);
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #24211f;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+button:focus-visible { outline: 4px solid #fff; outline-offset: 5px }
+.scene {
+  --inset: 38px;
+  --portrait: 72px;
+  position: relative; isolation: isolate; overflow: hidden;
+  width: 1600px; height: 900px;
+  background: center / cover no-repeat url("../in/clean/L7-field.png");
+  font-size: 22px; font-weight: 780;
+}
+.portrait .scene {
+  --inset: 42px; --portrait: 106px;
+  width: 840px; height: 1820px;
+  background-image: url("../in/clean/P7-field.png");
+  font-size: 30px;
+}
+.paper {
+  background: var(--paper); border: 2px solid var(--ink);
+  box-shadow: 4px 5px var(--ink);
+}
+.nav { position: absolute; inset: 30px var(--inset) auto; height: 102px }
+.route { position: absolute; left: 12px; right: 110px; top: 21px; height: 3px;
+  background: var(--ink); box-shadow: 0 2px var(--paper); }
+.bead {
+  position: absolute; top: 50%; left: var(--mark); transform: translate(-50%, -50%);
+  width: 15px; height: 15px; border: 3px solid var(--ink); border-radius: 50%;
+  background: var(--paper);
+}
+.bead.done { background: var(--green); outline: 1px solid var(--paper) }
+.bead.next { width: 22px; height: 22px; background: var(--rust); outline: 2px solid var(--paper) }
+.runner {
+  position: absolute; top: 50%; left: 55%; transform: translate(-50%,-55%);
+  width: 47px; height: 28px; color: var(--ink); overflow: visible;
+  filter: drop-shadow(0 1px 1px #211d18);
+}
+.destination {
+  position: absolute; top: 25px; left: 67%; transform: translateX(-50%);
+  padding: 5px 13px 6px; white-space: nowrap; border-radius: 3px;
+}
+.destination strong { font-size: 31px; margin-left: .28em; font-variant-numeric: tabular-nums }
+.pause { position: absolute; right: 0; top: 0; width: 65px; height: 54px; border-radius: 5px }
+.pause svg { width: 24px; height: 25px; vertical-align: middle }
+.portrait .nav { top: 45px }
+.portrait .route { right: 118px; top: 28px }
+.portrait .destination { top: 30px }
+.portrait .destination strong { font-size: 42px }
+.portrait .pause { width: 78px; height: 67px }
+.portrait .pause svg { width: 30px; height: 32px }
+.pip {
+  position: absolute; left: var(--inset); bottom: 177px; display: flex; align-items: center;
+  gap: 13px; padding: 5px 12px 5px 5px; border-radius: 45px 8px 8px 45px;
+}
+.portrait .pip { bottom: 278px; gap: 17px; padding: 6px 16px 6px 6px; border-radius: 60px 10px 10px 60px }
+.medallion {
+  position: relative; width: var(--portrait); height: var(--portrait);
+  overflow: hidden; border: 2px solid var(--ink); border-radius: 50%; background: #e6a650;
+}
+.pose { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden }
+.pose img { display: block; width: 99%; height: 99%; object-fit: contain; }
+.cabin { background: linear-gradient(160deg,#528286 0 60%,#273232 61%) }
+.cabin img { transform: translateY(10%) scale(.92) }
+.cabin::after { content: ""; position: absolute; width: 70%; height: 36%; bottom: -19%;
+  border: 5px solid var(--ink); border-radius: 50%; background: #3b3a36; }
+.catch { background: #97b4a1 }
+.catch img { transform: rotate(17deg) translateX(6%) scale(.89) }
+.catch::after { content: "✦"; position: absolute; top: 1%; right: 7%; color: #234c40; font-size: 1.15em }
+.run { background: repeating-linear-gradient(-12deg,#edbc71 0 12px,#f9d99b 13px 15px,#edbc71 16px 28px) }
+.run img { transform: rotate(17deg) translate(5%, -4%) scale(1.13) }
+.pose:not(.roof), .cabin-label, .catch-label, .run-label { visibility: hidden }
+[data-pip="cabin"] .roof, [data-pip="cabin"] .roof-label,
+[data-scene="pickup"] .roof, [data-scene="pickup"] .roof-label { visibility: hidden }
+[data-pip="cabin"] .cabin, [data-pip="cabin"] .cabin-label,
+[data-scene="pickup"] .run, [data-scene="pickup"] .run-label { visibility: visible }
+.pip-label { display: grid }
+.pip-label span { grid-area: 1 / 1 }
+kbd {
+  display: grid; place-items: center; min-width: 32px; min-height: 31px;
+  font: inherit; font-size: 18px; border: 2px solid var(--ink); border-bottom-width: 4px;
+  border-radius: 5px; background: #f4dfb2;
+}
+.portrait kbd { min-width: 47px; min-height: 45px; font-size: 28px }
+.control {
+  position: absolute; bottom: 34px; display: grid; place-items: center;
+  border: 0; background: transparent; padding: 0; opacity: .7;
+  transition: opacity 100ms ease-out, translate 100ms ease-out;
+}
+.control:active, .control.held { opacity: 1; translate: 0 5px }
+.wheel { left: var(--inset); width: 118px; height: 118px }
+.wheel svg { width: 100%; height: 100%; filter: drop-shadow(2px 4px 0 #171713) }
+.pedals {
+  position: absolute; right: var(--inset); bottom: 34px; display: flex; align-items: end; gap: 24px;
+}
+.pedal {
+  position: relative; bottom: auto; overflow: hidden;
+  border: 2px solid #171714; border-radius: 15px 15px 21px 21px;
+  padding: 6px; background: linear-gradient(145deg,#fff1d5,#c6b6a1 48%,#756f65 79%,#eee1c8);
+  box-shadow: 0 5px 0 #231f1c, 2px 7px 5px #1e1916;
+}
+.brake { width: 107px; height: 77px; transform: skewX(-5deg) rotate(-5deg) }
+.gas { width: 76px; height: 123px; transform: skewX(-4deg) rotate(4deg) }
+.pad { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 8px 8px 14px 14px;
+  border: 1px solid #151616; background: #2a2520; }
+.pad::after { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg,#0004 0 2px,#ffffff25 3px 4px,transparent 5px 11px); }
+.gas .pad::after { background: repeating-linear-gradient(90deg,#0004 0 3px,#ffffff30 4px 5px,transparent 6px 12px) }
+.fill { position: absolute; inset: 0; background: #c94d28; transform: scaleY(0); transform-origin: bottom }
+.portrait .wheel { width: 184px; height: 184px; bottom: 53px }
+.portrait .pedals { bottom: 53px; gap: 29px }
+.portrait .brake { width: 148px; height: 110px }
+.portrait .gas { width: 109px; height: 177px }
+.edge { position: absolute; z-index: 1; pointer-events: none; right: 0; top: 18%; bottom: 15%; width: 54px;
+  transform-origin: right center; transform: scaleX(0); opacity: 0;
+  background: linear-gradient(90deg,#b92e2000,#b92e20b0 60%,#cc3928 87%,#711b16 88%); }
+.portrait .edge { width: 64px }
+[data-fall="left"] .edge { right: auto; left: 0; transform-origin: left center; background: linear-gradient(270deg,#b92e2000,#b92e20b0 60%,#cc3928 87%,#711b16 88%) }
+.notice { position: absolute; right: var(--inset); top: 104px; display: grid; justify-items: end; gap: 13px }
+.notice > * { grid-area: 1 / 1; padding: 8px 14px; border-radius: 4px; white-space: nowrap }
+.portrait .notice { top: 135px }
+.stamp { color: var(--green); border-color: currentColor; box-shadow: 3px 4px var(--green); letter-spacing: .06em }
+.reward { color: var(--ink); font-variant-numeric: tabular-nums }
+.food strong { color: #8d291b; margin-left: .45em }
+.coin { display: inline-grid; place-items: center; border: 2px solid #685126; background: #f0bf55;
+  width: 1em; height: 1em; border-radius: 50%; vertical-align: -.05em; }
+.stamp, .reward, .food { visibility: hidden; opacity: 0 }
+.pickup-arrow { position: absolute; right: 0; top: 55%; display: flex; align-items: center; gap: 14px;
+  padding: 8px 15px; border-right: 0; border-radius: 5px 0 0 5px }
+.pickup-arrow svg { width: 38px; height: 26px; color: var(--rust) }
+.leave { position: absolute; right: var(--inset); bottom: 180px; padding: 9px 14px; border-radius: 5px }
+.leave:active, .pip:active, .pause:active { translate: 2px 3px; box-shadow: 2px 2px var(--ink) }
+.pickup-arrow[hidden], .leave[hidden] { display: none }
+.play .edge { animation: danger 3.5s linear both }
+.play .wheel svg { animation: tilt 3.5s var(--ease) both }
+[data-fall="left"] { --turn: -1 }
+[data-fall="right"] { --turn: 1 }
+.play.portrait .fill { animation: release-gas 3.5s linear both }
+.play .roof, .play .roof-label { animation: hide-for-catch 3.5s steps(1,end) both }
+.play .catch, .play .catch-label { animation: catch-pose 3.5s steps(1,end) both }
+.play .stamp { animation: caught 3.5s var(--ease) both }
+.play .reward { animation: payout 3.5s var(--ease) both }
+.food-live .food { animation: fresh 5s var(--ease) both }
+@keyframes danger {
+  0%, 19%, 60%, 100% { opacity: 0; transform: scaleX(0) }
+  27% { opacity: .5; transform: scaleX(.24) }
+  39%, 48% { opacity: 1; transform: scaleX(1) }
+  43% { opacity: .68; transform: scaleX(.65) }
+  54% { opacity: .47; transform: scaleX(.38) }
+}
+@keyframes tilt {
+  0%, 16%, 64%, 100% { transform: rotate(0) }
+  32% { transform: rotate(calc(5deg * var(--turn))) }
+  45% { transform: rotate(calc(12deg * var(--turn))) }
+}
+@keyframes release-gas {
+  0%, 19%, 62%, 100% { transform: scaleY(0) }
+  27% { transform: scaleY(.26) }
+  42%, 48% { transform: scaleY(1) }
+}
+@keyframes hide-for-catch {
+  0%, 65%, 100% { visibility: visible }
+  50% { visibility: hidden }
+}
+@keyframes catch-pose {
+  0%, 65%, 100% { visibility: hidden }
+  50% { visibility: visible }
+}
+@keyframes caught {
+  0%, 49% { opacity: 0; visibility: hidden; transform: scale(1.28) rotate(-8deg) }
+  50% { visibility: visible; opacity: 0 }
+  55%, 64% { visibility: visible; opacity: 1; transform: scale(1) rotate(-4deg) }
+  69%, 100% { visibility: hidden; opacity: 0; transform: translateY(-10px) rotate(-4deg) }
+}
+@keyframes payout {
+  0%, 65% { opacity: 0; visibility: hidden; transform: translateY(11px) }
+  66% { visibility: visible; opacity: 0 }
+  73%, 88% { visibility: visible; opacity: 1; transform: translateY(0) }
+  100% { visibility: hidden; opacity: 0; transform: translateY(-8px) }
+}
+@keyframes fresh {
+  0% { opacity: 0; visibility: visible; transform: translateY(8px) }
+  5%, 88% { opacity: 1; visibility: visible; transform: translateY(0) }
+  100% { opacity: 0; visibility: hidden; transform: translateY(-8px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play .edge { animation-name: danger-still }
+  .play .wheel svg { animation: none }
+  .play .stamp, .play .reward, .food-live .food { transform: none !important }
+  .play.portrait .fill { animation-timing-function: steps(1,end) }
+}
+@keyframes danger-still {
+  0%, 19%, 60%, 100% { opacity: 0; transform: scaleX(.55) }
+  27%, 48% { opacity: .9; transform: scaleX(.55) }
+}
+.paused .scene *, .paused .scene *::after { animation-play-state: paused !important }
+@media (width < 840px) {
+  .portrait .scene { zoom: calc(100vw / 840px) }
+}
+@media (width < 1600px) {
+  body:not(.portrait) .scene { zoom: calc(100vw / 1600px) }
+}
+.play[data-pip="cabin"] .roof, .play[data-pip="cabin"] .roof-label { animation: none }
+.pause .resume-symbol, .paused .pause .pause-symbol { display: none }
+.paused .pause .resume-symbol { display: inline }

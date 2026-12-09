@@ -1,0 +1,45 @@
+.d { --reward-x:1360px; --reward-y:100px }
+.p.d { --reward-x:598px; --reward-y:1410px }
+.d .controls { display:contents }
+.d .wheel,.d .brake,.d .gas { background:var(--paper); overflow:hidden }
+.d .wheel { width:90px; height:90px; font-size:43px; left:42px; bottom:42px }
+.d .brake,.d .gas { bottom:42px; height:81px; width:67px; font-size:32px }
+.d .brake { right:118px }
+.d .gas { right:42px; height:99px }
+.p.d .wheel { width:146px; height:146px; font-size:62px; left:44px; bottom:54px }
+.p.d .brake,.p.d .gas { width:86px; height:110px; bottom:54px; font-size:38px }
+.p.d .brake { right:145px }
+.p.d .gas { right:44px; height:132px }
+.d .wheel > span,.d .gas > svg { position:relative; z-index:1 }
+.d .gas::before { content:""; position:absolute; inset:0; background:var(--rust);
+  transform:scaleY(0); transform-origin:bottom; }
+.d .pip { position:absolute; left:138px; bottom:49px; background:var(--paper);
+  border:3px solid var(--ink); border-radius:50px; box-shadow:3px 4px var(--ink); padding:4px 10px 4px 4px }
+.p.d .pip { left:44px; bottom:218px }
+.pause-route { position:absolute; right:42px; top:29px; display:flex; align-items:center; gap:9px;
+  min-height:56px; text-align:left }
+.pause-route small { display:block; font:inherit }
+.pause-route span { display:block }
+.d .keys { bottom:168px }
+.play.d .gas::before { animation:fill-gas 3.5s linear both }
+.play.d .wheel > span { animation:roll-wheel 3.5s var(--ease) both }
+.play.d .brake { animation:brake-tap 3.5s linear both }
+.play.d .pip { animation:pip-tap 3.5s var(--ease) both }
+@keyframes fill-gas {
+  0%,8%,71%,100% { transform:scaleY(0) }
+  22% { transform:scaleY(.21) }
+  34% { transform:scaleY(.55); background:var(--gold) }
+  41%,48% { transform:scaleY(.91); background:var(--rust) }
+}
+@keyframes roll-wheel {
+  0%,8%,71%,100% { transform:rotate(0) }
+  22% { transform:rotate(-14deg) }
+  34% { transform:rotate(22deg) }
+  42%,48% { transform:rotate(48deg) }
+}
+@keyframes brake-tap {
+  0%,36%,51%,100% { box-shadow:3px 4px var(--ink) }
+  42%,48% { box-shadow:3px 4px var(--ink),0 0 0 5px var(--rust) }
+}
+@keyframes pip-tap { 0%,36%,57%,100% { transform:none } 43% { transform:scale(1.08,.94) } }
+.play.d .pip[aria-pressed=true] { animation:none }

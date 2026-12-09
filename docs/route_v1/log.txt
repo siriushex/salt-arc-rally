@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+0-flyin (1280, 720)
+1-ask (1280, 720)
+2-lamp (1280, 720)
+3-drive (1280, 720)
+BENCH drive p50=16.726 p95=29.062
+4-arch (1280, 720)
+5-pickup (1280, 720)
+6-result (1280, 720)
+OUTCOME { "fee": 70, "items": 60, "tip": 10, "hot": true, "hot_limit": 58.0, "stars": 3, "delivered": [0, 1, 2], "lost": 0, "main_ok": true, "seconds": 30.325999999999, "catches": 0, "bonks": 0, "drawers": 1, "near": 0, "picked": 1, "line": "Нино: «Теперь это дом»" }

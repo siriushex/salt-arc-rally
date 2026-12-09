@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../src/sheet.css"><link rel="stylesheet" href="final.css">
+<style>
+body{width:2300px}
+.grid{display:grid;grid-template-columns:560px 820px 820px;gap:40px}
+.blk{background:#211e1a;border-radius:18px;padding:22px;margin-bottom:28px}
+.blk h2{font:700 20px Futura;color:#fff;margin-bottom:14px;letter-spacing:.02em}
+.blk h2 small{font:600 13px "Gill Sans";color:#a59c8c;margin-left:8px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw div{height:96px;border-radius:6px;padding:8px;font:600 12px/1.3 "Gill Sans";display:flex;flex-direction:column;justify-content:flex-end;border:2px solid #0006}
+.sw b{font:700 14px Futura}
+.ty div{color:#EDE1C8;margin-bottom:12px;display:flex;align-items:baseline;gap:16px}
+.ty small{font:600 12px "Gill Sans";color:#a59c8c;width:180px;flex:none}
+.ic{display:grid;grid-template-columns:repeat(9,1fr);gap:26px 10px}
+.ic div{height:62px;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;position:relative}
+.ic svg{width:30px;height:30px;color:var(--ink);--ic2:#EDE1C8}
+.ic span{position:absolute;bottom:-17px;font:600 10px "Gill Sans";color:#a59c8c}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 14px;align-items:end}
+.st .l{font:600 12px "Gill Sans";color:#a59c8c;margin-top:6px}
+.paperbg{background:#5f5a52 url(../plates/P5-forest.png) 50% 30%/cover;border-radius:12px;padding:16px;position:relative}
+.cmp{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.cmp>div{position:relative}
+.mo{width:100%;border-collapse:collapse;font:14px/1.35 "Gill Sans";color:#e9e1d2}
+.mo th{text-align:left;font:700 12px Futura;letter-spacing:.1em;color:#a59c8c;padding:6px 8px;border-bottom:2px solid #3a342d}
+.mo td{padding:7px 8px;border-bottom:1px solid #2e2a25;vertical-align:top}
+.mo td:first-child{font-weight:700;color:#fff;white-space:nowrap}
+.mo code{font:12px Menlo;color:#E0A93B}
+.curve{display:flex;gap:16px}
+.curve div{flex:1;background:#2a2622;border-radius:8px;padding:8px}
+.curve svg{width:100%;height:80px}
+.curve span{font:600 12px "Gill Sans";color:#a59c8c}
+.rule{font:15px/1.5 "Gill Sans";color:#d8cfbf}
+.rule b{color:#fff}
+.dont{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dont div{background:#2a2622;border-radius:8px;padding:10px;font:14px/1.4 "Gill Sans";color:#d8cfbf}
+.dont div b{display:block;font:700 13px Futura;margin-bottom:4px}
+</style></head><body class="F">
+<!--ICONS-->
+<div class="sheet-h"><h1>Финал · 4/4 Дизайн-система, моушн, звук</h1><p>Токены 1:1 переносятся в Godot Theme (StyleBoxFlat: заливка + обводка 2 + тень-смещение без размытия). Зерно бумаги — один общий шейдер на CanvasLayer.</p></div>
+<div class="grid">
+<div>
+ <div class="blk"><h2>Палитра <small>4 краски + сигнал</small></h2><div class="sw">
+  <div style="background:#EDE1C8;color:#26201B"><b>Бумага</b>#EDE1C8 · плашки</div>
+  <div style="background:#26201B;color:#EDE1C8"><b>Тушь</b>#26201B · текст, обводка</div>
+  <div style="background:#C4552B;color:#EDE1C8"><b>Ржавчина</b>#C4552B · главное действие</div>
+  <div style="background:#1E4B49;color:#EDE1C8"><b>Бирюза</b>#1E4B49 · фон модалок, сдвиг печати</div>
+  <div style="background:#E0A93B;color:#26201B"><b>Горчица</b>#E0A93B · монеты, звёзды</div>
+  <div style="background:#A9BDB7;color:#26201B"><b>Небо</b>#A9BDB7 · фон предметов</div>
+  <div style="background:#A43620;color:#FFF1D6"><b>Тормоз</b>#A43620 · опасно</div>
+  <div style="background:#2F5B43;color:#FFF1D6"><b>Газ</b>#2F5B43 · устойчиво</div>
+ </div></div>
+ <div class="blk ty"><h2>Шрифты <small>в макете — системные macOS</small></h2>
+  <div><small>Заголовок-плакат · 40–62</small><span style="font:400 44px Phosphate;color:#EDE1C8;text-shadow:3px 3px 0 #C4552B">ДОВЕЗЛИ!</span></div>
+  <div><small>Заголовок · Futura Bold 20–28</small><span style="font:700 26px Futura">Нино переезжает</span></div>
+  <div><small>Метка · Futura Bold 11–13 капс +0,16em</small><span class="lab" style="font-size:13px">звонит · заказ 1</span></div>
+  <div><small>Цифры · DIN Condensed 18–48</small><span style="font:700 40px 'DIN Condensed'">+75 · 0:41 · 352 м</span></div>
+  <div><small>Пояснения · Gill Sans 13–16</small><span style="font:600 15px 'Gill Sans'">кочки трясут на 20% меньше</span></div>
+  <p class="rule" style="font-size:13px;color:#E0A93B">Для сборки нужны лицензируемые шрифты с кириллицей в том же характере (плакатный инлайн, геометрический гротеск, узкий DIN) — подбор отдельным шагом.</p>
+ </div>
+ <div class="blk"><h2>Иконки <small>24×24, сплошная заливка, тушь/бумага</small></h2><div class="ic">
+  <div><svg class="i"><use href="#i-coin"/></svg><span>монета</span></div><div><svg class="i" style="color:#B97A34;--ic2:#F3E3B8;--ic3:#E0A93B"><use href="#i-khach"/></svg><span>хачапури</span></div><div><svg class="i"><use href="#i-glove"/></svg><span>перчатка</span></div><div><svg class="i"><use href="#i-tower"/></svg><span>башня</span></div><div><svg class="i"><use href="#i-shed"/></svg><span>клиент</span></div><div><svg class="i"><use href="#i-pin"/></svg><span>путь</span></div><div><svg class="i"><use href="#i-brake"/></svg><span>тормоз</span></div><div><svg class="i"><use href="#i-gas"/></svg><span>газ</span></div><div><svg class="i"><use href="#i-go"/></svg><span>вперёд</span></div>
+  <div><svg class="i"><use href="#i-strap"/></svg><span>ремни</span></div><div><svg class="i"><use href="#i-spring"/></svg><span>подвеска</span></div><div><svg class="i"><use href="#i-fan"/></svg><span>турбины</span></div><div><svg class="i"><use href="#i-wrench"/></svg><span>гараж</span></div><div><svg class="i"><use href="#i-cart"/></svg><span>лавка</span></div><div><svg class="i"><use href="#i-wheel"/></svg><span>катать</span></div><div><svg class="i"><use href="#i-phone"/></svg><span>звонят</span></div><div><svg class="i"><use href="#i-lock"/></svg><span>закрыто</span></div><div><svg class="i"><use href="#i-pause"/></svg><span>пауза</span></div>
+ </div><div style="height:16px"></div></div>
+</div>
+
+<div>
+ <div class="blk"><h2>Кнопки и состояния <small>высота 64 (мин. 48 dp), нажатие = «вдавить» сдвиг</small></h2>
+ <div class="paperbg"><div class="st">
+  <div><div class="btn pri hero">Поехали <svg class="i"><use href="#i-go"/></svg></div><div class="l" style="color:#fff">главная · норма</div></div>
+  <div><div class="btn pri press" style="box-shadow:0 1px 0 var(--ink)">Поехали <svg class="i"><use href="#i-go"/></svg></div><div class="l" style="color:#fff">нажата (−4, 60 мс)</div></div>
+  <div><div class="btn dis">Поехали</div><div class="l" style="color:#fff">недоступна</div></div>
+  <div><div class="btn sec"><svg class="i"><use href="#i-plus"/></svg>Ещё <span class="sub">+15</span></div><div class="l" style="color:#fff">вторичная</div></div>
+  <div><div class="btn risk" style="background:repeating-linear-gradient(135deg,var(--must) 0 10px,#e9bd5c 10px 20px)"><svg class="i"><use href="#i-plus"/></svg>Рискнуть</div><div class="l" style="color:#fff">риск</div></div>
+  <div><div class="btn dark">В бюро</div><div class="l" style="color:#fff">тёмная</div></div>
+ </div></div></div>
+ <div class="blk"><h2>Компоненты HUD</h2><div class="paperbg" style="height:420px">
+  <div style="position:absolute;left:16px;top:16px;width:420px"><div class="rt pp" style="position:relative;height:48px"><div class="t lab" style="font-size:10px">к нино</div><div class="m">288 м</div><div class="ln"></div><div class="dn" style="width:47%"></div><svg class="tk i" style="left:35%"><use href="#i-tower"/></svg><svg class="tk i" style="left:63%"><use href="#i-tower"/></svg><svg class="tk i" style="left:96%;color:var(--rust)"><use href="#i-shed"/></svg><div class="car" style="left:50%"></div></div></div>
+  <div style="position:absolute;left:456px;top:16px"><div class="coins pp"><svg class="i"><use href="#i-coin"/></svg>75</div></div>
+  <div class="bl" style="left:16px;margin:0;top:86px"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:50%"></div></div></div>
+  <div class="bl" style="left:186px;margin:0;top:86px"><div class="tube"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:70%"></div></div></div>
+  <div class="bl" style="left:356px;margin:0;top:86px"><div class="tube" style="border-color:#A43620"><div class="dz" style="left:0"></div><div class="dz" style="right:0"></div><div class="mk" style="left:calc(50% - 22px)"></div><div class="mk" style="left:calc(50% + 20px)"></div><div class="bub" style="left:88%;background:#A43620"></div></div></div>
+  <div class="kh pp" style="left:16px;right:auto;top:136px"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">горячий</div><b>0:41</b></div></div>
+  <div class="kh pp" style="left:140px;right:auto;top:136px"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">остывает</div><b style="color:var(--rust)">0:12</b></div></div>
+  <div class="kh pp cold" style="left:270px;right:auto;top:136px"><svg class="i"><use href="#i-khach"/></svg><div><div class="lab">остыл</div><b>—</b></div></div>
+  <div class="pp2" style="bottom:auto;top:200px;left:16px"><div class="f"></div><div><div class="s">На крыше</div><div class="a">тап · в салон</div></div><div class="g"><svg class="i"><use href="#i-glove"/></svg><svg class="i"><use href="#i-glove"/></svg></div></div>
+  <div class="pp2 in" style="bottom:auto;top:200px;left:250px"><div class="f"></div><div><div class="s">В салоне</div><div class="a">тап · на крышу</div></div><div class="g"><svg class="i used"><use href="#i-glove"/></svg><svg class="i used"><use href="#i-glove"/></svg></div></div>
+  <div class="ctl l" style="left:16px;bottom:16px"><b class="ar"><svg class="i" style="transform:scaleX(-1)"><use href="#i-go"/></svg></b><b class="ar"><svg class="i"><use href="#i-go"/></svg></b></div>
+  <div class="ctl r" style="left:220px;right:auto;bottom:16px"><b class="bk"><svg class="i"><use href="#i-brake"/></svg></b><b class="gs"><svg class="i"><use href="#i-gas"/></svg></b></div>
+  <div style="position:absolute;left:440px;bottom:30px"><span class="stamp" style="transform:rotate(-8deg)">ДОВЕЗЛИ</span></div>
+ </div></div>
+ <div class="blk"><h2>Сетка портрета <small>макет 420 × 910, безопасная зона</small></h2><p class="rule">Верх: 48 от выреза · ряд 48 (пауза / путь / касса) · сигнал-ряд 36 под ним.<br>Низ: 24–28 от жестовой полосы · руль слева, тормоз+газ справа (газ 128, выше всего) · плашка Пиппо над рулём.<br><b>Центр 50% высоты — только игра и всплывающие реплики/«+15».</b> Модалки — бирюзовый экран с растром, бумага с обводкой, одна главная кнопка внизу.</p></div>
+</div>
+
+<div>
+ <div class="blk"><h2>Моушн и звук <small>звуки — библиотека GameFactory/UIFX</small></h2>
+ <table class="mo"><tr><th>Элемент</th><th>Движение</th><th>Время · кривая</th><th>Звук · вибро</th></tr>
+ <tr><td>Кнопка</td><td>вдавливание на 4 (тень → 1), отпускание с перелётом 1</td><td>60 мс in · 140 мс <code>back-out</code></td><td><code>click_soft</code> · 10 мс</td></tr>
+ <tr><td>Плашка-заход</td><td>слайд 24 + поворот −2°→0, сдвиг печати «догоняет» на 40 мс позже</td><td>220 мс <code>quart-out</code></td><td><code>open</code></td></tr>
+ <tr><td>Касса</td><td>цифры катятся по разрядам, монета-иконка подпрыгивает на каждую +10</td><td>45 мс/шаг, итог ≤ 0,9 с</td><td><code>counter_tick</code> → <code>coin</code></td></tr>
+ <tr><td>«+15» над грузом</td><td>вылет вверх 40, scale 0,6→1,15→1, наклон −8°, растворение</td><td>700 мс <code>back-out</code></td><td><code>coin</code></td></tr>
+ <tr><td>Пузырёк уровня</td><td>пружина за креном башни (k 180, d 14), в красной зоне трубка обводится красным</td><td>каждый кадр</td><td>—</td></tr>
+ <tr><td>«КРЕН»</td><td>появление после 0,25 с в зоне; качание ±4° 2 Гц; уход — только за внутренней меткой</td><td>160 мс in / 240 out</td><td><code>error_soft</code> один раз · 30 мс</td></tr>
+ <tr><td>«ПОЙМАЛ!»</td><td>штамп: scale 1,6→1 с ударом, тряска плашки Пиппо 3 px, перчатка гаснет с отскоком</td><td>600 мс</td><td><code>jelly_click</code> · 20 мс</td></tr>
+ <tr><td>Пиппо в салон</td><td>плашка «переворачивается» по X 0→90→0, меняет цвет на бирюзу</td><td>280 мс</td><td><code>drop</code> / <code>jelly_release</code></td></tr>
+ <tr><td>Указатель упавшего</td><td>стрелка дышит 1→1,08, кольцо подбора заполняется по факту</td><td>1,2 с цикл</td><td><code>notify</code> при падении</td></tr>
+ <tr><td>Хачапури</td><td>пар — 3 линии вверх; при ≤15 с цифры ржавеют, пар реже; остыл — пар исчез</td><td>2 с цикл</td><td><code>notify_glass</code> при остывании</td></tr>
+ <tr><td>«ДОВЕЗЛИ!»</td><td>штамп падает на фото (scale 2→1, −12°), звёзды по одной с паузой 180 мс, лучи вращаются 4°/с</td><td>1,4 с всего</td><td><code>confetti</code>, звезда — <code>level_up</code> тихо</td></tr>
+ <tr><td>Разблокировка</td><td>предмет падает сверху с приземлением (squash 0,85), подпись печатается</td><td>900 мс</td><td><code>level_up_alt</code></td></tr>
+ </table>
+ <div class="curve" style="margin-top:14px">
+  <div><svg viewBox="0 0 100 60"><path d="M5 55C20 -10 45 5 95 8" fill="none" stroke="#E0A93B" stroke-width="3"/></svg><span>back-out · кнопки, «+15»</span></div>
+  <div><svg viewBox="0 0 100 60"><path d="M5 55C15 8 40 6 95 6" fill="none" stroke="#C4552B" stroke-width="3"/></svg><span>quart-out · плашки</span></div>
+  <div><svg viewBox="0 0 100 60"><path d="M5 55L30 6 45 22 60 10 75 16 95 12" fill="none" stroke="#A9BDB7" stroke-width="3"/></svg><span>пружина · уровень, штамп</span></div>
+ </div>
+ <p class="rule" style="margin-top:12px">Уважение к «уменьшить движение»: лучи и качание выключаются, остаются смены цвета. Вибрация — отдельный тумблер.</p></div>
+ <div class="blk"><h2>Чего не делаем</h2><div class="dont">
+  <div><b>Градиенты и блики</b>только плоские краски; объём даёт сдвиг печати и тень 4 px без размытия</div>
+  <div><b>Лучи везде</b>солнечные лучи — только в награде и разблокировке</div>
+  <div><b>Текст на ходу</b>в рейсе — цифры и пиктограммы; фразы — только реплики героев ≤ 3 слов</div>
+  <div><b>Сдвиг на всём</b>двойная печать — титулы и одна главная кнопка экрана</div>
+ </div></div>
+</div>
+</div></body></html>
