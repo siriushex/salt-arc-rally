@@ -317,9 +317,9 @@ static func _loading(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> void:
 		var sk:=bh
 		button(p,"skip",Rect2(row.position,Vector2(sk,bh)),u,"✕","sec",16.)
 		var mw:=(w-sk-16*u)*.42
-		button(p,"more",Rect2(row.position.x+sk+8*u,row.position.y,mw,bh),u,("Риск" if state==2 else "Ещё")+" +%d" % r.price_of(key),"risk" if state==2 else "sec",14.,"plus")
+		button(p,"more",Rect2(row.position.x+sk+8*u,row.position.y,mw,bh),u,("Риск" if state==2 else "Ещё")+" +%d" % r.price_of(key),"risk" if state==2 else "sec",10.5 if portrait else 14.,"plus")
 		var gx:=row.position.x+sk+mw+16*u
-		button(p,"start" if can_go else "wait",Rect2(gx,row.position.y,row.end.x-gx,bh),u,go_line,"pri" if can_go else "dis",16.,"go" if can_go else "")
+		button(p,"start" if can_go else "wait",Rect2(gx,row.position.y,row.end.x-gx,bh),u,go_line,"pri" if can_go else "dis",12. if portrait else 16.,"go" if can_go else "")
 	else:
 		button(p,"start" if can_go else "wait",row,u,go_line,"pri" if can_go else "dis",17.,"go" if can_go else "")
 	var ch:=64*u

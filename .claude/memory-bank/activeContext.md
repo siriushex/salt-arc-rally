@@ -95,3 +95,6 @@ HUD B+D в move_hud.gd готов, админка-функции (admin.gd) го
 
 ## 2026-12-09 · Gomis Mta в Godot
 Трасса продолжает рейс Местии: стык на станции 710, финиш «Покатушек» у склада на вершине. Модуль: src/gomis_route.gd + src/gomis_land.gd, данные выпекает tools/track_v1/bake_godot.py. Проверка qa/gomis_check.gd 9/9, регрессия зелёная. Лист docs/track_v1/GAME_v1.jpg ждёт отзыва.
+
+## 2026-12-09 · Облака, сайт, GitHub
+Облака заметнее (кольцо у камеры + гряды на хребтах). Сайт hba1c.online/play/bruno-pippo обновлён. Репозиторий https://github.com/siriushex/salt-arc-rally (публичный).

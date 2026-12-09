@@ -2,7 +2,7 @@
 
 > Текущее состояние, файл перезаписывают. История — docs/archive/PROJECT_STATE_2026-12-08_before-gdd-core-handoff.md и docs/PROJECT_STATE_prev-2026-12-08.md, хроника — .ai/PROGRESS.md.
 
-Обновлено: 2026-12-09 · не Git-репозиторий · коммитов и push нет. Играбельная Web-сборка опубликована на https://hba1c.online/play/bruno-pippo/. Концепт-карточка доступна на https://hba1c.online/games/bruno-pippo/.
+Обновлено: 2026-12-09 · Git: https://github.com/siriushex/salt-arc-rally (публичный, main, аккаунт siriushex привязан локально; без build/, references/, кадров docs). Играбельная Web-сборка опубликована на https://hba1c.online/play/bruno-pippo/. Концепт-карточка доступна на https://hba1c.online/games/bruno-pippo/.
 
 ## Gomis Mta: продолжение рейса Местии (2026-12-09, чат трассы, только локация)
 
@@ -28,6 +28,11 @@
 - Godot 4.7.2 Web. Проверки: move_check 52/52, alpine_check 37/37. Публикация ограничена каталогом игры, предыдущие версии сохранены в /var/www/.bruno-flight.FC0vNsub и /var/www/.bruno-flight.3BlyHgYv.
 
 ## Состояние доставки и следующий шаг
+**Сделано последним (2026-12-09): облака заметнее, публикация.**
+- Облака (src/mestia_look.gd): кольцо из 9 мелких облаков следует за камерой (62–74 м, 8–15° над горизонтом, `physics_interpolation_mode=OFF` — иначе узел залипал в начале координат) + гряды облаков на плечах среднего и дальнего хребтов (`_peak_clouds`, `_puff`). Хребты теперь не ближе 60 м к самой дальней точке маршрута (`reach`).
+- На ПК-кадрах дальние хребты частично закрывает трасса Gomis Mta (другой чат) — это их локация.
+- Веб-сборка выложена на https://hba1c.online/play/bruno-pippo/ (только папка игры: rsync game-centv/play/bruno-pippo → сервер; title/lang в index.html — «Бруно и Пиппо», ru). Проверено: Playwright грузит игру, заставка и облака видны.
+
 **Сделано последним (2026-12-09): бездорожье в Местии, шаг 6 — разрушаемое и подъём к башне.** Лист — docs/shots/2026-12-09-props-tower.jpg (кадры `qa/props_shots.gd`, `-- before` снимает «было» с флагом `--offroad-before=6`). Ждёт отзыва Alex.
 - Модели: `tools/props_kit.py` (Blender, вершинные цвета, painterly_world) → `assets/mestia/{crate,barrel,churn,mailbox,wattle,bale_sq,scarecrow}.glb`: ящик с яблоками, винная бочка, бидон, синий почтовый ящик, сванский плетень, квадратный тюк, пугало.
 - `Breakable` (src/proving): `model_mesh/model_mat` (арт набора вместо примитивов), новые виды CAN/STRAW/SCARECROW, урон по силе и направлению: `impact_of` = нормальная составляющая + 0,35 скольжения; удары слабее порога копят `health` и наклоняют столбы от удара (`_lean`), ломает при `health ≤ 0`. Деревянная бочка Местии лопается (клёпки, вино), бидон только проливается и катится, ящик рассыпает яблоки, тюк — пласты и солома, пугало ломается у земли и кувыркается целиком.
