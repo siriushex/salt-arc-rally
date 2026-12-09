@@ -157,6 +157,12 @@ func begin_move(game: SaltArcRally,auto: bool) -> void:
 	automatic=auto
 	upstream=0
 	MestiaLook.force=true
+	# Alex: the game opens in free ride («Покатушки»); the order is one tap away.
+	# QA scripts (-s) and `--order` keep the old start straight into the delivery.
+	var qa:="-s" in OS.get_cmdline_args() or "--script" in OS.get_cmdline_args()
+	if not auto and not qa and not "--order" in OS.get_cmdline_user_args():
+		free_ride=true
+		intro=false
 	start(0,[])
 
 

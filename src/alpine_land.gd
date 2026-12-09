@@ -55,6 +55,8 @@ func build(world: RallyWorld,track: AlpineCourse) -> void:
 			wild.name="MestiaWild"
 			add_child(wild)
 			wild.build_wild(c,ground,lake)
+		# Compile every material once at load, not on first sight (src/shader_warm.gd).
+		ShaderWarm.run(world)
 		return
 	var village := AlpineVillage.new()
 	add_child(village)

@@ -45,15 +45,51 @@ static func button(p: AlpinePanel,id: String,r: Rect2,u: float,line: String,kind
 	P.label(p,Vector2(x0,rr.get_center().y+px*.36*u),line,px*u,col)
 
 
+## Small square icon button (44u): lifts on hover, sinks on press, tip only on hover.
+## spin = icon rotation (rad), ring = 0..1 charge arc around the icon (-1 = none).
+static func icon_btn(p: AlpinePanel,id: String,r: Rect2,u: float,ico: String,tip:="",accent:=false,spin:=0.,ring:=-1.) -> void:
+	p.zones[id]=r
+	var hover:=r.has_point(p.get_local_mouse_position())
+	var down: bool=id in p.touches.values() or (hover and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	var rr:=r
+	if down: rr.position.y+=4*u
+	elif hover: rr.position.y-=2*u
+	P.plate(p,rr,u,P.RUST if accent else P.PAPER,0. if down else (6. if hover else 4.))
+	var col:=P.PAPER if accent else P.INK
+	var c:=rr.get_center()
+	if ring>=0.:
+		var rad:=rr.size.x*.36
+		p.draw_arc(c,rad,0.,TAU,32,Color(col,.25),3*u,true)
+		if ring>0.: p.draw_arc(c,rad,-PI*.5,-PI*.5+TAU*clampf(ring,0.,1.),32,col,3*u,true)
+	var side:=rr.size.x*(.44 if ring>=0. else .5)*(1.08 if hover else 1.)
+	p.draw_set_transform(c,spin,Vector2.ONE)
+	P.draw_icon(p,ico,Vector2.ZERO,side,col)
+	p.draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
+	if hover and tip!="" and not p.touch:
+		var tw:=P.width_of("head",tip,12*u)+16*u
+		var tr:=Rect2(clampf(c.x-tw*.5,4*u,p.size.x-tw-4*u),rr.end.y+8*u,tw,24*u)
+		p.draw_rect(tr,Color(P.INK,.9))
+		P.text(p,"head",tr.position+Vector2(0,17*u),tip,12*u,P.PAPER,HORIZONTAL_ALIGNMENT_CENTER,tw)
+
+
+## Gear left of the pause button: fine-tuning panel (K) right from the HUD.
+static func gear(p: AlpinePanel,pb: Rect2,u: float,now: float) -> Rect2:
+	var gr:=Rect2(pb.position.x-10*u-pb.size.x,pb.position.y,pb.size.x,pb.size.y)
+	var hover:=gr.has_point(p.get_local_mouse_position())
+	icon_btn(p,"lab",gr,u,"gear","Настройки · K",false,now*1.6 if hover else 0.)
+	return gr
+
+
 ## ---------------------------------------------------------------- top row
 static func top_row(p: AlpinePanel,r: MoveRun,u: float) -> float:
+	# «Кромка»: pause top-right (same spot as on the road), coins next to it.
 	var pad:=14*u
-	var top:=16*u
-	button(p,"pause",Rect2(pad,top,48*u,48*u),u,"",
-		"sec",19.,"")
-	P.draw_icon(p,"pause",Rect2(pad,top,48*u,48*u).get_center()+Vector2(0,0),20*u)
-	var cr:=P.coins(p,Vector2(p.size.x-pad,top),u,r.money if r.phase==AlpineRun.Phase.RESULT else r.payout())
-	var mid:=Rect2(pad+56*u,top,cr.position.x-8*u-(pad+56*u),48*u)
+	var top:=14*u
+	var pb:=Rect2(p.size.x-pad-44*u,top,44*u,44*u)
+	button(p,"pause",pb,u,"","sec",19.,"")
+	P.draw_icon(p,"pause",pb.get_center(),18*u)
+	var cr:=P.coins(p,Vector2(pb.position.x-8*u,top),u,r.money if r.phase==AlpineRun.Phase.RESULT else r.payout())
+	var mid:=Rect2(pad,top,cr.position.x-8*u-pad,48*u)
 	if p.size.aspect()>1.:
 		var w:=minf(mid.size.x,460*u)
 		mid=Rect2(p.size.x*.5-w*.5,top,w,48*u)
@@ -360,9 +396,12 @@ static func _loading(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> void:
 		var pulse:=.5+.5*sin(Time.get_ticks_msec()*.008)
 		p.draw_rect(card.grow(2*u),Color(P.BRAKE,.4+.5*pulse),false,3*u)
 	var y:=card.position.y
-	# Pippo pill above the card (portrait) or bottom-left (landscape).
-	var pr:=Rect2(pad,y0+12*u,190*u,48*u) if portrait else Rect2(pad,p.size.y-24*u-48*u,190*u,48*u)
-	pippo(p,r,pr,u)
+	# Pippo pill above the card (portrait) or bottom-left (landscape, same «Крыша Q»
+	# pill as on the road).
+	if portrait:
+		pippo(p,r,Rect2(pad,y0+12*u,190*u,48*u),u)
+	else:
+		_pip_pill(p,r,Rect2(18*u,p.size.y-18*u-52*u,0,52*u),u,Time.get_ticks_msec()*.001)
 
 
 static func _road(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> void:
@@ -413,11 +452,29 @@ static func _road(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> void:
 
 
 static func _road_free(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> void:
-	var y0:=top_row(p,r,u)
-	var fl:="Посадка…" if r.car.landing else ("Посадка" if r.car.flying else "Взлёт")
-	button(p,"flight",Rect2(p.size.x-14*u-150*u,y0+10*u,150*u,48*u),u,"%s %d%%" % [fl,roundi(r.car.reserve*100.)],"pri",13.,"fan")
-	button(p,"order",Rect2(14*u,y0+10*u,150*u,48*u),u,"К заказу","sec",13.)
-	if p.touch or portrait: pedals(p,u)
+	# Same «Кромка + Пальцы» layout as the delivery road, buttons as small icons
+	# next to pause: flight (fan spins in the air, ring = charge), order (pin), settings.
+	if portrait: u*=1.3
+	var now:=Time.get_ticks_msec()*.001
+	var pad:=14*u
+	var top:=14*u
+	var pb:=Rect2(p.size.x-pad-44*u,top,44*u,44*u)
+	icon_btn(p,"pause",pb,u,"pause","Пауза · Esc")
+	var gr:=gear(p,pb,u,now)
+	var fr:=Rect2(gr.position.x-10*u-44*u,top,44*u,44*u)
+	var fl:="Посадка" if r.car.flying else "Взлёт"
+	var spin:=now*(9. if r.car.flying else 0.)
+	if r.car.landing: spin=now*4.
+	icon_btn(p,"flight",fr,u,"fan","%s · E · %d%%" % [fl,roundi(r.car.reserve*100.)],r.car.flying,spin,r.car.reserve)
+	var orr:=Rect2(fr.position.x-10*u-44*u,top,44*u,44*u)
+	icon_btn(p,"order",orr,u,"pin","К заказу · Enter",false,sin(now*2.4)*.12)
+	var touch:=p.touch or portrait
+	var base:=p.size.y-(22 if portrait else 18)*u
+	if touch:
+		_wheel(p,u,Vector2(18*u+46*u,base-46*u))
+		_pedals2(p,u,base,now)
+	var pr:=Rect2(18*u,(base-92*u-14*u if touch else base)-52*u,0,52*u)
+	_pip_pill(p,r,pr,u,now)
 
 
 ## Smoothed signed lean (-1 left … 1 right) with a 0.25 s hysteresis alarm.
@@ -461,10 +518,10 @@ static func _thread(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> float:
 	var pad:=14*u
 	var top:=14*u
 	var pb:=Rect2(p.size.x-pad-44*u,top,44*u,44*u)
-	button(p,"pause",pb,u,"","sec",19.,"")
-	P.draw_icon(p,"pause",pb.get_center(),18*u)
+	icon_btn(p,"pause",pb,u,"pause","Пауза · Esc")
+	var gr:=gear(p,pb,u,Time.get_ticks_msec()*.001)
 	var a:=pad+6*u
-	var b:=pb.position.x-14*u
+	var b:=gr.position.x-14*u
 	var y:=top+14*u
 	var L:=maxf(r.c.length,1.)
 	var k:=clampf(r.station/L,0.,1.)
@@ -753,11 +810,12 @@ static func _result(p: AlpinePanel,r: MoveRun,u: float,portrait: bool) -> void:
 
 ## Pause «Перекур».
 static func menu(p: AlpinePanel,r: MoveRun) -> void:
-	var u:=unit(p)
+	# The card is 440u tall: shrink it to fit short browser windows.
+	var u:=minf(unit(p),(p.size.y-40.)/440.)
 	p.draw_rect(Rect2(Vector2.ZERO,p.size),Color(P.TEAL,.86))
 	var w:=minf(p.size.x-48*u,380*u)
 	var x:=p.size.x*.5-w*.5
-	var h:=380*u
+	var h:=440*u
 	var y:=p.size.y*.5-h*.5
 	P.hero(p,Rect2(x,y,w,h),u)
 	P.text(p,"disp",Vector2(x,y+56*u),"ПЕРЕКУР",40*u,P.INK,HORIZONTAL_ALIGNMENT_CENTER,w)
@@ -768,6 +826,8 @@ static func menu(p: AlpinePanel,r: MoveRun) -> void:
 	button(p,"retry",Rect2(ix,y+160*u,half,56*u),u,"Заново","sec",14.)
 	button(p,"order" if r.free_ride else "ride",Rect2(ix+half+10*u,y+160*u,half,56*u),u,"К заказу" if r.free_ride else "Покатушки","sec",14.)
 	button(p,"camera",Rect2(ix,y+232*u,iw,50*u),u,"Камера · "+String(RallyDriveCamera.VIEWS[r.camera_view].name),"sec",13.,"photo")
-	var help:="Q Пиппо · C камера · R на дорогу · T заново · Esc" if not p.touch else "Тап по плашке Пиппо — в салон и обратно"
+	# Fine-tuning (lab/admin): in a browser F1 and ` can be taken by the page, K always works.
+	button(p,"lab",Rect2(ix,y+292*u,iw,50*u),u,"Тонкие настройки"+("" if p.touch else " · K"),"sec",13.)
+	var help:="Q Пиппо · C камера · R на дорогу · K настройки · Esc" if not p.touch else "Тап по плашке Пиппо — в салон и обратно"
 	P.text(p,"body",Vector2(ix,y+h-56*u),help,12.5*u,P.INK2,HORIZONTAL_ALIGNMENT_CENTER,iw)
 	P.label(p,Vector2(ix,y+h-26*u),"бруно и пиппо · доставка",10*u,P.RUST,HORIZONTAL_ALIGNMENT_CENTER,iw)

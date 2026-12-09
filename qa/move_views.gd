@@ -48,6 +48,13 @@ func run() -> void:
 	r.automatic=true
 	await create_timer(4.).timeout
 	await shot("3-drive")
+	g.alpine_ui.show_menu("pause")
+	await create_timer(.3).timeout
+	await shot("3b-pause")
+	g.alpine_ui._action("lab")
+	await create_timer(.5).timeout
+	await shot("3c-lab")
+	g._toggle_lab()
 	var times: Array[float]=[]
 	var last:=Time.get_ticks_usec()
 	for i in 150:
@@ -79,6 +86,10 @@ func run() -> void:
 	await create_timer(3.2).timeout
 	await shot("6-result")
 	print("OUTCOME ",r.outcome)
+	# «Покатушки» from the result card: same road HUD layout, no order.
+	r.ride()
+	await create_timer(2.5).timeout
+	await shot("7-free")
 	quit()
 
 

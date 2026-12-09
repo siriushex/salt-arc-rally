@@ -184,6 +184,9 @@ func _action(key: String) -> void:
 		"pause","chapter": show_menu(key)
 		"exit": g.leave_alpine()
 		"resume": show_menu("")
+		"lab":
+			show_menu("")
+			g._toggle_lab()
 		"pilot": r.automatic=not r.automatic
 		"branch": r.bypass=not r.bypass
 		"start": r.depart()

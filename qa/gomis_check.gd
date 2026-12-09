@@ -131,10 +131,12 @@ func _drive_up() -> void:
 			last = now
 		best = maxf(best, st)
 		if run.gate == 0 and best > finish - 20. or run.phase == AlpineRun.Phase.STOP:
-			done = true
+			done = best > finish - 20.
+			if not done: print("  run stopped at station ", snappedf(best, .1), " phase ", run.phase)
 			break
 		if st > g.seam + 20. and st < g.seam + g.total:
 			if absf(run.lateral) > maxlat: maxat = st - g.seam
+			if absf(run.lateral) > 6. and t % 60 == 0: print("  OFF lateral %.1f at local s %.1f v=%.1f" % [run.lateral, st - g.seam, game.car.speed])
 			maxlat = maxf(maxlat, absf(run.lateral))
 		for k in [500., 900., 1200., 1500., 1800., 2100.]:
 			if st > k and not k in marks:
